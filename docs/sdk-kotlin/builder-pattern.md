@@ -1,22 +1,25 @@
+---
+description: Complete reference for KurozoraKit.Builder — required and optional configuration methods, defaults, offline checks, session hooks, mock mode, and DI patterns.
+---
+
 # Builder Pattern
 
-KurozoraKit uses the Builder pattern to provide a flexible and intuitive configuration API. This pattern allows you to create a fully configured SDK instance with a clean, readable syntax.
+KurozoraKit uses the Builder pattern to provide a fluent, type-safe configuration API that produces an immutable, thread-safe SDK instance.
 
 ## Overview
 
-The Builder pattern in KurozoraKit offers several advantages:
+The Builder pattern in KurozoraKit provides:
 
-- **Fluent API**: Chain configuration methods for readability
-- **Optional Parameters**: Only specify what you need to customize
-- **Type Safety**: Compile-time validation of configuration
-- **Immutability**: Creates immutable SDK instances
-- **Sensible Defaults**: Works out of the box with minimal configuration
+- **Fluent API** — Chain only the options you need to customize
+- **Sensible defaults** — Production endpoint, `DefaultTokenProvider`, `LogLevel.INFO`, console logging, and exponential backoff retries out of the box
+- **Type safety** — Compile-time validation of configuration values
+- **Immutability** — Once built, `KurozoraKit` is safe to share as a singleton across coroutines and threads
 
 ## Basic Usage
 
-The simplest way to create a KurozoraKit instance:
-
 ```kotlin
+import kurozorakit.core.KurozoraKit
+
 val kurozoraKit = KurozoraKit.Builder()
     .apiKey("your-api-key")
     .platform(AndroidPlatform)
@@ -26,26 +29,15 @@ val kurozoraKit = KurozoraKit.Builder()
 
 ## Builder Methods
 
-### Required Configuration
+### Core Configuration
 
-#### apiKey()
+#### `platform()`
 
-Sets the API key for authentication with the Kurozora API.
+Sets the `Platform` implementation describing the current device and OS.
 
-```kotlin
-KurozoraKit.Builder()
-    .apiKey("your-api-key-here")
-    .build()
-```
-
-**Parameters:**
-- `apiKey: String` - Your Kurozora API key
-
-**Note:** This is required for API access. Get your API key from the Kurozora developer portal.
-
-#### platform()
-
-Sets the platform information sent with each request.
+::: info Required vs. Mock Mode
+`platform()` is **required** whenever `mockMode` is disabled — calling `build()` without it throws `UninitializedPropertyAccessException`. When `mockMode(true)` is enabled, `platform` automatically defaults to `MockPlatform` if omitted.
+:::
 
 ```kotlin
 object AndroidPlatform : Platform {
@@ -56,331 +48,346 @@ object AndroidPlatform : Platform {
 }
 
 KurozoraKit.Builder()
+    .apiKey("your-api-key")
     .platform(AndroidPlatform)
     .build()
 ```
 
-**Parameters:**
-- `platform: Platform` - Platform information interface
+#### `apiKey()`
 
-#### userAgent()
+Sets the API key sent in the `X-API-Key` header. Defaults to `""` (required for live API requests; automatically defaults to `"mock-api-key"` in mock mode).
 
-Sets the user agent for authentication with the Kurozora API.
+```kotlin
+KurozoraKit.Builder()
+    .apiKey("your-api-key-here")
+    .platform(AndroidPlatform)
+    .build()
+```
+
+#### `userAgent()`
+
+Sets structured client metadata formatted into the `User-Agent` header and `X-Client-ID` header (when `appID` is non-blank). Defaults to `UserAgent()`.
 
 ```kotlin
 val userAgent = UserAgent(
-    appName = "your_app_name", 
-    appID = "com.username.kurozora", 
-    platformName = "your_platform_name", 
-    platformVersion = "your_platform_version"
+    appName = "MyKurozoraApp",
+    appVersion = "1.0.0",
+    appID = "com.example.kurozora",
+    platformName = "Android",
+    platformVersion = "15"
 )
 
 KurozoraKit.Builder()
+    .apiKey("your-api-key")
+    .platform(AndroidPlatform)
     .userAgent(userAgent)
     .build()
 ```
 
-**Parameters:**
-- `userAgent: UserAgent` - Your custom user agent
+### API & Session Options
 
-**Note:** This is also required for API access.
+#### `apiEndpoint()`
 
-### Optional Configuration
+Overrides the API base URL.
 
-#### apiEndpoint()
-
-Customizes the API base URL (default: production endpoint).
+- **Default:** `KurozoraApi.V1.baseUrl` (`"https://api.kurozora.app/v1"`)
 
 ```kotlin
 KurozoraKit.Builder()
     .apiEndpoint("https://staging-api.kurozora.app/v1")
+    .apiKey("staging-api-key")
+    .platform(AndroidPlatform)
     .build()
 ```
 
-**Parameters:**
-- `endpoint: String` - Custom API base URL
+#### `tokenProvider()`
 
-**Default:** `https://api.kurozora.app/v1`
+Provides persistent storage for Bearer authentication tokens.
 
-**Use Cases:**
-- Testing with staging environment
-- Development with local API
-- Custom proxy setup
-
-#### tokenProvider()
-
-Sets a custom token provider for authentication.
+- **Default:** `DefaultTokenProvider` (in-memory only)
 
 ```kotlin
 class MyTokenProvider : TokenProvider {
     override suspend fun saveToken(user: AccountUser) {
-        // Save token securely
+        // Persist user.token securely
     }
-    
-    override suspend fun getToken(): String? {
-        // Retrieve saved token
-        return savedToken
-    }
+
+    override suspend fun getToken(): String? = loadSavedToken()
 }
 
 KurozoraKit.Builder()
+    .apiKey("your-api-key")
+    .platform(AndroidPlatform)
     .tokenProvider(MyTokenProvider())
     .build()
 ```
 
-**Parameters:**
-- `provider: TokenProvider` - Custom token provider implementation
+#### `isOnline()`
 
-**Default:** `DefaultTokenProvider` (in-memory storage)
+Registers a connectivity predicate evaluated before every HTTP request. When it returns `false`, the SDK fails fast with `Result.Error(KurozoraError.OfflineError("No internet connection"))` without attempting network I/O.
 
-#### cacheManager()
-
-Enables caching with a custom cache manager.
+- **Default:** `null` (no pre-flight check)
 
 ```kotlin
-val cacheConfig = CacheConfig(
-    defaultTtlMillis = 3600000, // 1 hour
-    maxSize = 100 * 1024 * 1024 // 100 MB
-)
-
-val cacheManager = CacheManager(
-    caches = listOf(
-        InMemoryCache(config = cacheConfig),
-        FileBasedCache(cacheDir, config = cacheConfig)
-    )
-)
-
 KurozoraKit.Builder()
-    .cacheManager(cacheManager)
+    .apiKey("your-api-key")
+    .platform(AndroidPlatform)
+    .isOnline { connectivityMonitor.isConnected() }
     .build()
 ```
 
-**Parameters:**
-- `manager: CacheManager` - Configured cache manager
+#### `onSessionExpired()`
 
-**Default:** No caching
+Registers a callback invoked whenever any request receives HTTP `401 Unauthorized`, allowing your app to clear local auth state and navigate to sign-in.
 
-#### logLevel()
-
-Sets the logging level for debugging.
+- **Default:** `null`
 
 ```kotlin
-import kurozorakit.shared.logging.LogLevel
+KurozoraKit.Builder()
+    .apiKey("your-api-key")
+    .platform(AndroidPlatform)
+    .tokenProvider(tokenProvider)
+    .onSessionExpired { sessionManager.logoutAndPromptSignIn() }
+    .build()
+```
+
+#### `httpClientEngine()`
+
+Injects a custom Ktor `HttpClientEngine` (for example, `OkHttp`, `CIO`, a proxy-configured engine, or Ktor's `MockEngine` in tests).
+
+- **Default:** `null` (Ktor selects the default engine on the classpath)
+
+```kotlin
+KurozoraKit.Builder()
+    .apiKey("your-api-key")
+    .platform(AndroidPlatform)
+    .httpClientEngine(customEngine)
+    .build()
+```
+
+#### `mockMode()`
+
+Enables or disables the built-in stateful offline simulator (`KurozoraMockEngine` + `KurozoraMockState`). When enabled, `platform` defaults to `MockPlatform` and `maxRetries` defaults to `0`.
+
+- **Default:** disabled (`null`)
+
+```kotlin
+KurozoraKit.Builder()
+    .mockMode(enabled = true) {
+        latencyMs = 100
+        requireAuthForMeEndpoints = false
+    }
+    .build()
+```
+
+For quick setup in previews and tests, use the `KurozoraKit.mock { ... }` shorthand described in [Mock Mode](/sdk-kotlin/mock-mode).
+
+#### `reverbConfig()` <Badge type="tip" text="Next / master" />
+
+Configures the Laravel Reverb / Pusher v7 WebSocket client returned by `kurozoraKit.webSocket()`.
+
+- **Default:** `ReverbConfig()` (`wss://ws.kurozora.app:443`)
+
+```kotlin
+import kurozorakit.core.realtime.ReverbConfig
 
 KurozoraKit.Builder()
+    .apiKey("your-api-key")
+    .platform(AndroidPlatform)
+    .reverbConfig(ReverbConfig(appKey = BuildConfig.REVERB_APP_KEY))
+    .build()
+```
+
+### Logging Options
+
+#### `logLevel()`
+
+Sets the minimum severity threshold across logging sinks. Setting `LogLevel.DEBUG` or `LogLevel.VERBOSE` also enables Ktor HTTP body logging (with automatic header redaction).
+
+- **Default:** `LogLevel.INFO`
+- **Options:** `VERBOSE`, `DEBUG`, `INFO`, `WARN`, `ERROR`, `ASSERT`, `NONE`
+
+```kotlin
+KurozoraKit.Builder()
+    .apiKey("your-api-key")
+    .platform(AndroidPlatform)
     .logLevel(LogLevel.DEBUG)
     .build()
 ```
 
-**Parameters:**
-- `level: LogLevel` - Logging level
+#### `consoleLogging()`
 
-**Options:**
-- `LogLevel.NONE` - No logging
-- `LogLevel.ERROR` - Errors only
-- `LogLevel.WARN` - Warnings and errors
-- `LogLevel.INFO` - General information (default)
-- `LogLevel.DEBUG` - Detailed debug info
-- `LogLevel.ALL` - Everything including HTTP traffic
+Enables or disables `ConsoleLogger`.
 
-**Default:** `LogLevel.INFO`
-
-#### maxRetries()
-
-Sets the maximum number of retry attempts for failed requests.
+- **Default:** `true`
 
 ```kotlin
 KurozoraKit.Builder()
-    .maxRetries(5)
+    .consoleLogging(BuildConfig.DEBUG)
+    .platform(AndroidPlatform)
     .build()
 ```
 
-**Parameters:**
-- `retries: Int` - Number of retry attempts
+#### `fileLogging()`
 
-**Default:** `3`
+Enables `RotatingFileLogger`. Pass a **file path** (not a directory) and configure `loggingScope()` for background I/O.
 
-**Note:** Retries use exponential backoff strategy.
-
-#### initialBackoffDelayMs()
-
-Sets the initial delay for the first retry attempt.
+- **Defaults:** `maxSize = 5 * 1024 * 1024` (5 MB), `maxBackupFiles = 3`, `rotationStrategy = RotationStrategy.SIZE`
 
 ```kotlin
 KurozoraKit.Builder()
-    .initialBackoffDelayMs(2000) // 2 seconds
+    .platform(AndroidPlatform)
+    .fileLogging(
+        path = "/path/to/logs/kurozora.log",
+        maxSize = 5 * 1024 * 1024,
+        maxBackupFiles = 3,
+        rotationStrategy = RotationStrategy.SIZE_AND_DAILY
+    )
+    .loggingScope(CoroutineScope(SupervisorJob() + Dispatchers.IO))
     .build()
 ```
 
-**Parameters:**
-- `delayMs: Long` - Initial delay in milliseconds
+#### `memoryBuffer()`
 
-**Default:** `1000` (1 second)
+Adds a `MemoryBufferSink` ring buffer storing recent `LogPacket` entries for in-app debug overlays.
 
-#### maxBackoffDelayMs()
-
-Sets the maximum delay between retry attempts.
+- **Default:** disabled (`capacity = 500` when invoked without arguments)
 
 ```kotlin
 KurozoraKit.Builder()
-    .maxBackoffDelayMs(60000) // 1 minute
+    .platform(AndroidPlatform)
+    .memoryBuffer(capacity = 500)
     .build()
 ```
 
-**Parameters:**
-- `delayMs: Long` - Maximum delay in milliseconds
+#### `customSink()`
 
-**Default:** `30000` (30 seconds)
-
-#### backoffFactor()
-
-Sets the exponential factor for retry delays.
+Appends a custom `Logger` implementation to the logging pipeline. Can be called multiple times.
 
 ```kotlin
 KurozoraKit.Builder()
-    .backoffFactor(3.0) // Triple delay each retry
+    .platform(AndroidPlatform)
+    .customSink(MyAnalyticsLogger())
     .build()
 ```
 
-**Parameters:**
-- `factor: Double` - Exponential multiplier
+#### `loggingScope()`
 
-**Default:** `2.0` (double each retry)
-
-**Example Delays:**
-- 1st retry: 1s
-- 2nd retry: 2s (1s × 2.0)
-- 3rd retry: 4s (2s × 2.0)
-- Capped at maxBackoffDelayMs
-
-## Complete Example
-
-Here's a production-ready configuration with all options:
+Supplies the `CoroutineScope` used by asynchronous logging sinks such as `RotatingFileLogger`. Calling `fileLogging()` without `loggingScope()` throws `IllegalStateException`.
 
 ```kotlin
+KurozoraKit.Builder()
+    .platform(AndroidPlatform)
+    .loggingScope(CoroutineScope(SupervisorJob() + Dispatchers.IO))
+    .build()
+```
+
+### Retry & Backoff Options
+
+#### `maxRetries()`
+
+Maximum number of retry attempts for HTTP 5xx responses and transient `IOException` failures.
+
+- **Default:** `3` (`0` in mock mode unless explicitly overridden)
+
+#### `initialBackoffDelayMs()`
+
+Base delay before the first retry attempt.
+
+- **Default:** `1000` (1 second)
+
+#### `maxBackoffDelayMs()`
+
+Upper cap for exponential backoff delays.
+
+- **Default:** `30000` (30 seconds)
+
+#### `backoffFactor()`
+
+Multiplier applied to the backoff delay after each retry.
+
+- **Default:** `2.0` (1s → 2s → 4s, capped at `maxBackoffDelayMs`)
+
+## Complete Production Example
+
+```kotlin
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kurozorakit.core.KurozoraKit
+import kurozorakit.shared.logging.LogLevel
+import kurozorakit.shared.logging.RotationStrategy
+
 val kurozoraKit = KurozoraKit.Builder()
-    // Required
+    .apiEndpoint("https://api.kurozora.app/v1")
     .apiKey(BuildConfig.KUROZORA_API_KEY)
     .platform(AndroidPlatform)
-    
-    // Optional - API Configuration
-    .apiEndpoint("https://api.kurozora.app/v1")
+    .userAgent(userAgent)
     .tokenProvider(SecureTokenProvider(context))
-    
-    // Optional - Caching
-    .cacheManager(createCacheManager(context))
-    
-    // Optional - Logging
+    .isOnline { connectivityMonitor.isConnected() }
+    .onSessionExpired { sessionManager.handleExpiredSession() }
     .logLevel(if (BuildConfig.DEBUG) LogLevel.DEBUG else LogLevel.WARN)
-    
-    // Optional - Retry Configuration
+    .consoleLogging(BuildConfig.DEBUG)
+    .fileLogging(
+        path = "${context.filesDir}/logs/kurozora.log",
+        rotationStrategy = RotationStrategy.SIZE_AND_DAILY
+    )
+    .loggingScope(CoroutineScope(SupervisorJob() + Dispatchers.IO))
     .maxRetries(3)
     .initialBackoffDelayMs(1000)
     .maxBackoffDelayMs(30000)
     .backoffFactor(2.0)
-    
-    // Build the instance
     .build()
 ```
 
-## Pattern Benefits
+## Testing with Builder & `KurozoraKit.mock`
 
-### 1. Readability
-
-The Builder pattern creates self-documenting code:
+For unit tests, UI tests, and Compose `@Preview` functions, prefer `KurozoraKit.mock { ... }` — no API key, `Platform`, or network connection needed:
 
 ```kotlin
-// Clear and readable
-val sdk = KurozoraKit.Builder()
-    .apiKey("key")
-    .logLevel(LogLevel.DEBUG)
-    .maxRetries(5)
+// Zero-boilerplate offline mock instance
+val mockKit = KurozoraKit.mock {
+    latencyMs = 0
+    requireAuthForMeEndpoints = true
+    overrideStatus("anime/999", 404)
+}
+
+// Or configure verbose logs and custom engine directly via Builder
+val testKit = KurozoraKit.Builder()
+    .apiKey(TEST_KEY)
+    .platform(TestPlatform)
+    .httpClientEngine(customMockEngine)
+    .logLevel(LogLevel.VERBOSE)
+    .maxRetries(0)
     .build()
-
-// vs constructor with many parameters
-val sdk = KurozoraKit("key", null, null, LogLevel.DEBUG, 5, 1000, 30000, 2.0)
-```
-
-### 2. Flexibility
-
-Only specify what you need:
-
-```kotlin
-// Minimal configuration
-val simple = KurozoraKit.Builder()
-    .apiKey("key")
-    .platform(platform)
-    .build()
-
-// Full configuration
-val advanced = KurozoraKit.Builder()
-    .apiKey("key")
-    .platform(platform)
-    .cacheManager(cache)
-    .tokenProvider(provider)
-    .logLevel(LogLevel.DEBUG)
-    .maxRetries(5)
-    .build()
-```
-
-### 3. Type Safety
-
-Invalid configurations caught at compile time:
-
-```kotlin
-// Compile error: missing required apiKey
-val invalid = KurozoraKit.Builder()
-    .platform(platform)
-    .build() // Error!
-
-// Compile error: wrong type
-val wrongType = KurozoraKit.Builder()
-    .logLevel("DEBUG") // Error! Requires LogLevel enum
-    .build()
-```
-
-### 4. Immutability
-
-Once built, the SDK instance is immutable:
-
-```kotlin
-val sdk = KurozoraKit.Builder()
-    .apiKey("key")
-    .build()
-
-// No way to modify sdk after creation
-// Thread-safe and predictable behavior
 ```
 
 ## Builder with Dependency Injection
 
-### Hilt Example
+### Hilt
 
 ```kotlin
 @Module
 @InstallIn(SingletonComponent::class)
 object KurozoraModule {
-    
+
     @Provides
     @Singleton
     fun provideKurozoraKit(
-        @ApplicationContext context: Context,
         platform: Platform,
+        userAgent: UserAgent,
         tokenProvider: TokenProvider,
-        cacheManager: CacheManager
-    ): KurozoraKit {
-        return KurozoraKit.Builder()
-            .apiKey(BuildConfig.KUROZORA_API_KEY)
-            .platform(platform)
-            .tokenProvider(tokenProvider)
-            .cacheManager(cacheManager)
-            .logLevel(if (BuildConfig.DEBUG) LogLevel.DEBUG else LogLevel.INFO)
-            .build()
-    }
+    ): KurozoraKit = KurozoraKit.Builder()
+        .apiKey(BuildConfig.KUROZORA_API_KEY)
+        .platform(platform)
+        .userAgent(userAgent)
+        .tokenProvider(tokenProvider)
+        .logLevel(if (BuildConfig.DEBUG) LogLevel.DEBUG else LogLevel.INFO)
+        .build()
 }
 ```
 
-### Koin Example
+### Koin
 
 ```kotlin
 val kurozoraModule = module {
@@ -388,108 +395,16 @@ val kurozoraModule = module {
         KurozoraKit.Builder()
             .apiKey(getProperty("kurozora.apiKey"))
             .platform(get())
+            .userAgent(get())
             .tokenProvider(get())
-            .cacheManager(get())
             .build()
     }
 }
 ```
-
-## Testing with Builder
-
-The Builder pattern makes testing easier:
-
-```kotlin
-// Production configuration
-val production = KurozoraKit.Builder()
-    .apiKey(PROD_KEY)
-    .platform(RealPlatform)
-    .cacheManager(realCache)
-    .build()
-
-// Test configuration
-val test = KurozoraKit.Builder()
-    .apiKey(TEST_KEY)
-    .platform(MockPlatform)
-    .logLevel(LogLevel.ALL)
-    .maxRetries(0) // No retries in tests
-    .build()
-```
-
-## Common Patterns
-
-### Environment-Specific Configuration
-
-```kotlin
-fun createKurozoraKit(context: Context): KurozoraKit {
-    val builder = KurozoraKit.Builder()
-        .apiKey(getApiKey())
-        .platform(AndroidPlatform)
-    
-    // Add caching only in production
-    if (BuildConfig.BUILD_TYPE == "release") {
-        builder.cacheManager(createCacheManager(context))
-    }
-    
-    // Debug logging in development
-    if (BuildConfig.DEBUG) {
-        builder.logLevel(LogLevel.DEBUG)
-    }
-    
-    return builder.build()
-}
-```
-
-### Lazy Initialization
-
-```kotlin
-class MyApplication : Application() {
-    val kurozoraKit by lazy {
-        KurozoraKit.Builder()
-            .apiKey(getString(R.string.api_key))
-            .platform(AndroidPlatform)
-            .cacheManager(createCacheManager(this))
-            .build()
-    }
-}
-```
-
-### Singleton Pattern
-
-```kotlin
-object KurozoraManager {
-    private var instance: KurozoraKit? = null
-    
-    fun initialize(context: Context, apiKey: String): KurozoraKit {
-        if (instance == null) {
-            instance = KurozoraKit.Builder()
-                .apiKey(apiKey)
-                .platform(AndroidPlatform)
-                .cacheManager(createCacheManager(context))
-                .build()
-        }
-        return instance!!
-    }
-    
-    fun get(): KurozoraKit {
-        return instance ?: throw IllegalStateException("Not initialized")
-    }
-}
-```
-
-## Best Practices
-
-1. **Create Once**: Build your KurozoraKit instance once and reuse it
-2. **Use Dependency Injection**: Let DI frameworks manage the lifecycle
-3. **Environment Configuration**: Use different configs for debug/release
-4. **Secure API Keys**: Never hardcode keys, use BuildConfig or env vars
-5. **Enable Caching**: Use caching in production for better performance
-6. **Appropriate Logging**: Use DEBUG for development, WARN for production
-7. **Test Configuration**: Create minimal configs for unit tests
 
 ## Next Steps
 
-- [Result Handling](result-handling) - Learn about Result type
-- [Error Handling](error-handling) - Handle errors gracefully
-- [Configuration](configuration) - Explore all configuration options
-- [Authentication](authentication) - Set up authentication
+- [Platform & UserAgent](/sdk-kotlin/platform) — Configure device metadata and request headers
+- [Logging](/sdk-kotlin/logging) — Multi-sink architecture and diagnostics
+- [Mock Mode](/sdk-kotlin/mock-mode) — Stateful offline API simulation
+- [Result Handling](/sdk-kotlin/result-handling) — Working with `Result<T>`

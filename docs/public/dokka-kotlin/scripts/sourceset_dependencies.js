@@ -1,1 +1,1 @@
-sourceset_dependencies = '{":core:dokkaHtmlPartial/main":[],":shared:dokkaHtmlPartial/main":[],":cache:dokkaHtmlPartial/main":[],":data:dokkaHtmlPartial/main":[],":api:dokkaHtmlPartial/main":[]}'
+sourceset_dependencies = '{":core:dokkaHtmlPartial/main":[],":shared:dokkaHtmlPartial/main":[],":data:dokkaHtmlPartial/main":[],":domain:dokkaHtmlPartial/main":[],":api:dokkaHtmlPartial/main":[]}'

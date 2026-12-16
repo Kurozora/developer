@@ -1,583 +1,311 @@
+---
+description: Understand KurozoraKit v2.0.0's 5-module architecture (:api, :core, :data, :domain, :shared), request pipeline, mock engine, and testing design.
+---
+
 # Architecture
 
-KurozoraKit is built with a clean, modular architecture that separates concerns and promotes maintainability. This guide explains the overall architecture and design decisions.
+KurozoraKit is organized into a clean, lightweight 5-module architecture that separates transport, domain contracts, serializable models, shared primitives, and the top-level SDK facade.
 
 ## Overview
 
-KurozoraKit follows the **Repository Pattern** with a multi-layered architecture:
+KurozoraKit follows the **Repository Pattern** with five focused Gradle modules:
 
-```
-┌─────────────────────────────────────────┐
-│         Application Layer               │
-│    (Your Android App / ViewModels)      │
-└──────────────┬──────────────────────────┘
-               │
-┌──────────────▼──────────────────────────┐
-│          KurozoraKit API                │
-│    (Main SDK Interface / Facade)        │
-└──────────────┬──────────────────────────┘
-               │
-     ┌─────────┴─────────┐
-     │                   │
-┌────▼─────┐      ┌─────▼──────┐
-│Repositories│     │ Cache Mgr  │
-│  Layer    │     │            │
-└────┬──────┘     └─────┬──────┘
-     │                   │
-┌────▼──────────────────▼──────┐
-│      API Client Layer         │
-│   (HTTP / Serialization)      │
-└───────────────┬───────────────┘
-                │
-       ┌────────┴────────┐
-       │                 │
-┌──────▼──────┐   ┌─────▼──────┐
-│  Data Models │   │   Shared   │
-│              │   │  Utilities │
-└──────────────┘   └────────────┘
+```text
+┌──────────────────────────────────────────────┐
+│              Application Layer               │
+│       (Android App / ViewModels / JVM)       │
+└──────────────────────┬───────────────────────┘
+                       │
+┌──────────────────────▼───────────────────────┐
+│                 :core Module                 │
+│   KurozoraKit (Facade & Builder),            │
+│   KurozoraApi, KurozoraMockEngine/State,     │
+│   KKWebSocket (Next / master)                │
+└──────────────────────┬───────────────────────┘
+                       │
+┌──────────────────────▼───────────────────────┐
+│                :domain Module                │
+│   Repository Interfaces & *Impl Classes      │
+│   (27 repositories in v2.0.0; 29 on master)  │
+└──────────┬───────────────────────┬───────────┘
+           │                       │
+┌──────────▼──────────┐ ┌──────────▼───────────┐
+│    :data Module     │ │     :api Module      │
+│  @Serializable      │ │  KurozoraApiClient,  │
+│  models, filters,   │ │  KKEndpoint,         │
+│  enums,             │ │  RetryConfig,        │
+│  DefaultTokenProv.  │ │  TokenProvider,      │
+│                     │ │  Platform,           │
+│                     │ │  AccountUser         │
+└──────────┬──────────┘ └──────────┬───────────┘
+           │                       │
+           └───────────┬───────────┘
+                       │
+┌──────────────────────▼───────────────────────┐
+│                :shared Module                │
+│   Result<T>, KurozoraError (9 subtypes),     │
+│   Meta, MetaResponse, UserAgent,             │
+│   Multi-sink Logging System                  │
+└──────────────────────────────────────────────┘
 ```
 
 ## Module Structure
 
-KurozoraKit is organized into 5 main modules:
+### 1. `:api` Module
 
-### 1. Core Module
+**Purpose:** HTTP transport, endpoint definitions, and auth/platform contracts.
 
-**Purpose**: Main entry point and SDK configuration
+**Location:** `api/src/main/kotlin/`
 
-**Key Classes**:
-- `KurozoraKit`: Main SDK facade with builder pattern
-- `KurozoraApi`: API version configuration
-- `KKServices`: Additional services (secure storage)
+**Key Classes:**
+- `KurozoraApiClient` — Ktor HTTP client with `ContentNegotiation`, conditional `Logging`, `HttpRequestRetry`, `HttpTimeout`, `HttpResponseValidator`, and a custom `HttpSendPipeline.Before` Bearer token interceptor
+- `KKEndpoint` — Sealed class hierarchy defining every REST API endpoint and cursor `KKEndpoint.Url`
+- `RetryConfig` — Retry attempts, backoff delays, multiplier, and optional 429 retry toggle
+- `TokenProvider` — Interface (`saveToken`, `getToken`) for auth token persistence
+- `Platform` — Device and OS metadata contract
+- `AccountUser` — Serializable authenticated user session descriptor
+- `BroadcastAuthResponse` — Signed auth payload for private/presence WebSocket channels (<Badge type="tip" text="Next / master" />)
 
-**Responsibilities**:
-- SDK initialization and configuration
-- Repository factory/provider
-- Global settings management
-
-**Example**:
-
-```kotlin
-// KurozoraKit.kt
-class KurozoraKit private constructor(
-    private val apiClient: KurozoraApiClient,
-    private val showRepository: ShowRepository,
-    private val literatureRepository: LiteratureRepository,
-    // ... other repositories
-) {
-    fun show(): ShowRepository = showRepository
-    fun literature(): LiteratureRepository = literatureRepository
-    // ... accessor methods
-    
-    class Builder {
-        fun apiKey(key: String) = apply { ... }
-        fun platform(platform: Platform) = apply { ... }
-        fun cacheManager(manager: CacheManager) = apply { ... }
-        fun build(): KurozoraKit = ...
-    }
-}
-```
-
-### 2. API Module
-
-**Purpose**: HTTP communication and network layer
-
-**Key Classes**:
-
-- `KurozoraApiClient`: HTTP client with Ktor
-- `KKEndpoint`: Type-safe endpoint definitions
-- `TokenProvider`: Authentication token management
-- `Platform`: Platform information interface
-
-
-**Responsibilities**:
-
-- HTTP request/response handling
-- Authentication token injection
-- Automatic retry with exponential backoff
-- Request logging
-- Error transformation
-
-
-**Features**:
-
-- Automatic Bearer token authentication
-- Content negotiation (JSON)
-- Request/response interceptors
-- Timeout configuration
-- Retry logic
-
-
-**Example**:
+**Key Behaviors:**
+- **Bearer auth injection:** Rather than Ktor's built-in `Auth` plugin (which caches bearer tokens across sessions), `KurozoraApiClient` installs a `httpClient.sendPipeline.intercept(HttpSendPipeline.Before)` interceptor that reads `tokenProvider?.getToken()` dynamically on every request.
+- **Offline fail-fast:** When `isOnline?.invoke() == false`, requests short-circuit with `Result.Error(KurozoraError.OfflineError("No internet connection"))` without touching the network.
+- **Session expiration:** HTTP `401` triggers `onSessionExpired?.invoke()` before throwing `KurozoraError.AuthenticationError`.
+- **HTTP body logging:** Only installed when `KurozoraLogger.getMinLogLevel() <= LogLevel.DEBUG`, automatically redacting `Authorization`, `X-API-Key`, `Cookie`, and `Set-Cookie`.
+- **Timeouts:** 30s request timeout, 15s connect timeout, 30s socket timeout.
+- **Binary downloads:** `download()` returns `Result<ByteArray>` for theme bundles and iCal exports.
 
 ```kotlin
-// KurozoraApiClient.kt
-class KurozoraApiClient(
-    val baseUrl: String,
-    private val apiKey: String,
-    val tokenProvider: TokenProvider?,
-    val cacheManager: CacheManager?,
-    val platform: Platform
-) {
-    val httpClient = HttpClient {
-        install(ContentNegotiation) { json(...) }
-        install(Logging) { ... }
-        install(Auth) { bearer { ... } }
-        install(HttpRequestRetry) { ... }
-    }
-    
-    suspend inline fun <reified T> get(
-        endpoint: KKEndpoint,
-        parameters: Map<String, String> = emptyMap(),
-        ttlMillis: Long = 300000,
-        forceRefresh: Boolean = false
-    ): Result<T>
-}
+val apiClient = KurozoraApiClient(
+    baseUrl = "https://api.kurozora.app/v1",
+    apiKey = apiKey,
+    tokenProvider = tokenProvider,
+    platform = platform,
+    userAgent = userAgent,
+    onSessionExpired = onSessionExpired,
+    isOnline = isOnline,
+)
+
+val result = apiClient.get<ShowResponse>(KKEndpoint.Show.Details("1"))
 ```
 
-### 3. Data Module
+### 2. `:core` Module
 
-**Purpose**: Domain models and repository implementations
+**Purpose:** Main SDK facade, configuration builder, offline mock backend, and real-time client.
 
-**Structure**:
+**Location:** `core/src/main/kotlin/`
 
-```plaintext
+**Key Classes:**
+- `KurozoraKit` & `KurozoraKit.Builder` — Unified entry point wiring up logging, `KurozoraApiClient`, and all repositories
+- `KurozoraApi` — API version constants (`KurozoraApi.V1.baseUrl`)
+- `KurozoraMockEngine`, `KurozoraMockConfig`, `KurozoraMockState`, `MockPlatform` — Built-in stateful offline API simulator
+- `KKWebSocket`, `ReverbConfig`, `UserNotificationEvent`, `UserStatusEvent` — Laravel Reverb / Pusher v7 real-time client (<Badge type="tip" text="Next / master" />)
+
+**Core Capabilities:**
+- `isOnline(() -> Boolean)` — Pre-flight connectivity guard producing `KurozoraError.OfflineError`
+- `onSessionExpired(() -> Unit)` — Centralized HTTP `401` callback
+- `httpClientEngine(HttpClientEngine)` — Custom Ktor engine injection for proxies or tests
+- `mockMode(enabled, configure)` & `KurozoraKit.mock { ... }` — Offline mock backend backed by `kit.mockState`
+- `reverbConfig(ReverbConfig)` & `kit.webSocket()` — Real-time notifications and presence (<Badge type="tip" text="Next / master" />)
+
+### 3. `:data` Module
+
+**Purpose:** Serializable API models, search filters, enumerations, and default in-memory token provider.
+
+**Location:** `data/src/main/kotlin/kurozorakit/data/`
+
+```text
 data/
-├── models/                 # Data models
-│   ├── show/              # Show-related models
+├── models/                 # @Serializable data classes & response envelopes
+│   ├── show/              # Show, ShowResponse, ShowIdentityResponse, Cast, Song, Mapping
 │   ├── literature/        # Literature models
 │   ├── game/              # Game models
 │   ├── character/         # Character models
 │   ├── person/            # Person models
-│   ├── user/              # User models
-│   ├── search/            # Search and filters
+│   ├── user/              # User, Achievement, Notification, Session, Settings, Note, Timeout
+│   ├── search/            # Search, SearchResponse, FilterValue, ShowFilter, LiteratureFilter, ...
+│   ├── review/            # Review, RatingCategory, MediaRatingRevision
+│   ├── parentalguide/     # ParentalGuideEntry, ParentalGuideStats, ParentalGuideEntryRequest
+│   ├── library/           # Library, LibraryResponse, LibraryUpdateResponse, LibrarySync
+│   ├── feed/              # FeedMessage, FeedMessageRequest, FeedMessageResponse
+│   ├── kotodama/          # Kotodama minigame models (Next / master)
 │   └── ...
-├── repositories/          # Repository implementations
-│   ├── show/             # ShowRepository
-│   ├── literature/       # LiteratureRepository
-│   ├── auth/             # AuthRepository
-│   └── ...
-├── enums/                # Enumerations
-│   ├── ShowType.kt
-│   ├── ShowStatus.kt
-│   └── ...
+├── enums/                 # KKLibrary, KKSearchScope, KKSearchType, ParentalGuide*, ...
 └── DefaultTokenProvider.kt
 ```
 
-**Responsibilities**:
+### 4. `:domain` Module
 
-- Define domain models with Kotlin Serialization
-- Implement repository interfaces
-- Handle data transformation
-- Manage relationships between entities
+**Purpose:** Repository contracts **and** their `*Impl` implementations.
 
+**Location:** `domain/src/main/kotlin/kurozorakit/data/repositories/`
 
-**Repository Pattern**:
+In v2.0.0, both each `*Repository` interface and its `*RepositoryImpl` class live together in `:domain` (27 repositories in v2.0.0; 29 on `master`). Every implementation talks directly to `KurozoraApiClient` with no hidden local database layer inside the SDK.
+
+| Repository | Accessor | Version | Description |
+|------------|----------|---------|-------------|
+| `AirSeasonRepository` | `kit.airSeason()` | v2.0.0 | Seasonal airing catalog |
+| `AuthRepository` | `kit.auth()` | v2.0.0 | Sign up, sign in, 2FA, Apple OAuth, password reset, public user profiles/follows/blocks |
+| `CastRepository` | `kit.cast()` | v2.0.0 | Cast entry details |
+| `CharacterRepository` | `kit.character()` | v2.0.0 | Characters, appearances, people, reviews |
+| `ChartsRepository` | `kit.charts()` | v2.0.0 | Ranked charts across 8 catalog types |
+| `EpisodeRepository` | `kit.episode()` | v2.0.0 | Episode details, suggestions, watched status, ratings |
+| `ExploreRepository` | `kit.explore()` | v2.0.0 | Curated discovery categories |
+| `FeedRepository` | `kit.feed()` | v2.0.0 | Home/explore feeds, posts, replies, quotes, re-shares, hearts, pins, reports |
+| `GameRepository` | `kit.game()` | v2.0.0 | Games, trailers, museum, cast, staff, songs, editorial, related media, ratings |
+| `GenreRepository` | `kit.genre()` | v2.0.0 | Genre listings and details |
+| `ImageRepository` | `kit.image()` | v2.0.0 | Random catalog imagery |
+| `LegalRepository` | `kit.legal()` | v2.0.0 | Privacy Policy and Terms of Use |
+| `LiteratureRepository` | `kit.literature()` | v2.0.0 | Manga/novels, adapted, museum, gallery, staff, editorial, related media, ratings |
+| `MiscRepository` | `kit.misc()` | v2.0.0 | System info, app settings, global ratings |
+| `ParentalGuideRepository` | `kit.parentalGuide()` | v2.0.0 | Content advisories CRUD, voting, and reporting |
+| `PersonRepository` | `kit.people()` | v2.0.0 | Voice actors, creators, staff works, relationships |
+| `ReviewRepository` | `kit.review()` | v2.0.0 | Review details, revisions, rating categories, votes, reports, elevation, deletion |
+| `ScheduleRepository` | `kit.schedule()` | v2.0.0 | Release schedules |
+| `SearchRepository` | `kit.search()` | v2.0.0 | Global & library search with typed filters and suggestions |
+| `SeasonRepository` | `kit.season()` | v2.0.0 | Show seasons, episodes, watch status |
+| `ShowRepository` | `kit.show()` | v2.0.0 | Anime details, trailers, museum, external mappings, cast, staff, videos, editorial, ratings |
+| `SongRepository` | `kit.song()` | v2.0.0 | Theme songs, lyrics, shows, games |
+| `StoreRepository` | `kit.kurozoraStore()` | v2.0.0 | In-app purchase verification and transactions |
+| `StudioRepository` | `kit.studio()` | v2.0.0 | Production studios and catalogs |
+| `ThemeRepository` | `kit.theme()` | v2.0.0 | Catalog themes |
+| `ThemeStoreRepository` | `kit.themeStore()` | v2.0.0 | App theme marketplace and binary theme downloads |
+| `UserRepository` | `kit.user()` | v2.0.0 | Authenticated user profile, library, favorites, reminders, notifications, sessions, settings, digest, recaps, episodes |
+| `KotodamaRepository` | `kit.kotodama()` | <Badge type="tip" text="Next / master" /> | Kotodama daily/unlimited/archive/versus word puzzle minigame & leaderboards |
+| `LeaderboardRepository` | `kit.leaderboard()` | <Badge type="tip" text="Next / master" /> | Community reputation leaderboard |
 
 ```kotlin
-// Repository interface
+// Interface and implementation both live in :domain
 interface ShowRepository {
     suspend fun getShows(
         next: String? = null,
         limit: Int = 20,
         filter: ShowFilter? = null
     ): Result<ShowIdentityResponse>
-    
+
     suspend fun getShow(
         id: String,
-        relationships: List<String> = emptyList()
+        relationships: List<String> = emptyList(),
+        forceRefresh: Boolean = false
     ): Result<ShowResponse>
-    
-    // ... more methods
 }
 
-// Implementation
-class ShowRepositoryImpl(
+open class ShowRepositoryImpl(
     private val apiClient: KurozoraApiClient
 ) : ShowRepository {
-    override suspend fun getShows(
-        next: String?,
-        limit: Int,
-        filter: ShowFilter?
-    ): Result<ShowIdentityResponse> {
-        val endpoint = next?.let { KKEndpoint.Url(it) } 
-                      ?: KKEndpoint.Show.Index()
-        return apiClient.get(endpoint, parameters)
-    }
-}
-```
-
-### 4. Cache Module
-
-**Purpose**: Multi-tier caching system
-
-**Key Classes**:
-
-- `Cache`: Cache interface
-- `CacheManager`: Multi-tier cache coordinator
-- `InMemoryCache`: Fast in-memory cache
-- `FileBasedCache`: Persistent disk cache
-- `CacheEntry`: Cache entry model
-- `CacheStats`: Statistics tracking
-
-
-**Architecture**:
-
-```plaintext
-┌──────────────────────────────────┐
-│        CacheManager              │
-│  (Coordinates multiple caches)   │
-└────────┬─────────────────────────┘
-         │
-    ┌────┴────┐
-    │         │
-┌───▼───┐ ┌──▼─────┐
-│Memory │ │  File  │
-│Cache  │ │ Cache  │
-└───────┘ └────────┘
- (Fast)    (Persistent)
-```
-
-**Features**:
-
-- **Cache Promotion**: Data found in lower tiers is promoted to higher tiers
-- **Automatic Eviction**: Expired entries are removed automatically
-- **Statistics**: Track hits, misses, and performance
-- **Configurable TTL**: Set custom expiration per request
-- **Size Limits**: Prevent unbounded growth
-
-
-**Example**:
-
-```kotlin
-// Multi-tier cache with promotion
-class CacheManager(private val caches: List<Cache>) {
-    suspend fun get(key: String): CacheEntry? {
-        for ((index, cache) in caches.withIndex()) {
-            val entry = cache.get(key)
-            if (entry != null) {
-                // Promote to higher-tier caches
-                for (i in 0 until index) {
-                    caches[i].put(entry)
-                }
-                return entry
-            }
+    override suspend fun getShow(
+        id: String,
+        relationships: List<String>,
+        forceRefresh: Boolean
+    ): Result<ShowResponse> {
+        return apiClient.get(KKEndpoint.Show.Details(id)) {
+            url { relationships.forEach { parameters.append("include[]", it) } }
         }
-        return null
     }
 }
 ```
 
-### 5. Shared Module
+### 5. `:shared` Module
 
-**Purpose**: Common utilities and types
+**Purpose:** Common primitives shared across every module.
 
-**Key Components**:
+**Location:** `shared/src/main/kotlin/`
 
-- `Result<T>`: Result monad for error handling
-- `KurozoraError`: Error types
-- `KurozoraLogger`: Logging utilities
-- `MetaResponse`: API metadata
-- `UserAgent`: User agent
+**Key Components:**
+- `Result<T>` — Discriminated union (`Result.Success` / `Result.Error`) with `isSuccess`, `isError`, `getOrNull()`, `errorOrNull()`, `map()`, `onSuccess()`, `onError()`
+- `KurozoraError` — Sealed hierarchy with **9 subtypes**: `NetworkError`, `OfflineError`, `ApiError`, `AuthenticationError`, `StorageError`, `ValidationError`, `NotFoundError`, `RateLimitError`, `UnknownError` — plus `toException()` and `fromException(Throwable)`
+- `Meta`, `MetaResponse`, `ApiError` — Kurozora API metadata and error payload envelopes
+- `UserAgent` — Structured client identification (`appName`, `appVersion`, `appID`, `platformName`, `platformVersion`)
+- Logging system — `LogLevel`, `LogPacket`, `Logger`, `KurozoraLogger`, `ConsoleLogger`, `RotatingFileLogger` (`RotationStrategy`), `MemoryBufferSink`, `CompositeLogger`, `LogFormatter`
 
+## Request & Error Flow
 
-**Result Type**:
+```text
+Caller (ViewModel / UseCase)
+    │
+    ▼
+Repository (:domain)
+    │
+    ▼
+KurozoraApiClient (:api)
+    ├── 1. Pre-flight isOnline() check ──(false)──► Result.Error(OfflineError)
+    ├── 2. HttpSendPipeline.Before ──► attaches fresh Bearer token from TokenProvider
+    ├── 3. Ktor Plugins:
+    │      ├── defaultRequest (X-API-Key, Accept, X-Client-ID, User-Agent)
+    │      ├── ContentNegotiation (Kotlinx Serialization JSON)
+    │      ├── Logging (if LogLevel <= DEBUG; sensitive headers redacted)
+    │      ├── HttpRequestRetry (5xx & IOException exponential backoff)
+    │      └── HttpTimeout (30s req / 15s connect / 30s socket)
+    ▼
+HTTP Transport (real network or KurozoraMockEngine)
+    │
+    ▼
+HttpResponseValidator
+    ├── 401 ──► onSessionExpired() ──► AuthenticationError
+    ├── 403 ──► AuthenticationError
+    ├── 404 ──► NotFoundError
+    ├── 429 ──► RateLimitError(retryAfter)
+    ├── 4xx/5xx with JSON MetaResponse ──► ApiError
+    └── Other 4xx/5xx ──► NetworkError(code, message)
+    │
+    ▼
+JSON Deserialization ──► Result.Success<T> or Result.Error
+```
+
+## Threading & Performance
+
+- **Coroutines-first:** Every repository call is a `suspend` function running non-blocking Ktor I/O. Never blocks the main thread.
+- **Connection pooling:** Reusing a single `KurozoraKit` instance shares Ktor's connection pool across all 27+ repositories.
+- **Compile-time serialization:** Kotlinx Serialization parses JSON with zero reflection (`ignoreUnknownKeys = true`, `coerceInputValues = true`, `isLenient = true`).
+- **Cursor-based pagination:** List responses expose a top-level `next: String?` cursor URL:
 
 ```kotlin
-sealed class Result<out T> {
-    data class Success<T>(val data: T) : Result<T>()
-    data class Error(val error: KurozoraError) : Result<Nothing>()
-    
-    val isSuccess: Boolean
-    val isError: Boolean
-    
-    fun getOrNull(): T?
-    fun errorOrNull(): KurozoraError?
-    fun <R> map(transform: (T) -> R): Result<R>
-    fun onSuccess(block: (T) -> Unit): Result<T>
-    fun onError(block: (KurozoraError) -> Unit): Result<T>
+// First page
+val page1 = kurozoraKit.show().getShows(limit = 20)
+val nextCursor = page1.getOrNull()?.next
+
+// Next page
+if (nextCursor != null) {
+    val page2 = kurozoraKit.show().getShows(next = nextCursor)
 }
-```
-
-## Design Patterns
-
-### 1. Builder Pattern
-
-Used for SDK configuration with fluent API:
-
-```kotlin
-val kurozoraKit = KurozoraKit.Builder()
-    .apiKey("key")
-    .platform(platform)
-    .userAgent(userAgent)
-    .logLevel(LogLevel.INFO)
-    .cacheManager(cacheManager)
-    .build()
-```
-
-**Benefits**:
-
-- Flexible configuration
-- Optional parameters with defaults
-- Immutable result
-- Type-safe configuration
-
-
-### 2. Repository Pattern
-
-Separates data access logic from business logic:
-
-```kotlin
-interface ShowRepository {
-    suspend fun getShows(...): Result<ShowIdentityResponse>
-}
-
-class ShowRepositoryImpl(
-    private val apiClient: KurozoraApiClient
-) : ShowRepository {
-    override suspend fun getShows(...) = ...
-}
-```
-
-**Benefits**:
-
-- Testability (easy to mock)
-- Separation of concerns
-- Single responsibility
-- Flexibility to change data sources
-
-
-### 3. Result Monad
-
-Type-safe error handling without exceptions:
-
-```kotlin
-val result: Result<ShowResponse> = repository.getShow("1")
-
-when (result) {
-    is Result.Success -> println(result.data)
-    is Result.Error -> println(result.error)
-}
-```
-
-**Benefits**:
-
-- Explicit error handling
-- No silent failures
-- Composable with `map()`, `onSuccess()`, `onError()`
-- Type-safe
-
-
-### 4. Sealed Classes
-
-Type-safe endpoint definitions:
-
-```kotlin
-sealed class KKEndpoint(val path: String) {
-    sealed class Show(path: String) : KKEndpoint(path) {
-        class Details(showId: String) : Show("anime/$showId")
-        class Reviews(showId: String) : Show("anime/$showId/reviews")
-    }
-}
-```
-
-**Benefits**:
-
-- Compile-time safety
-- Exhaustive when expressions
-- Type hierarchy
-- IDE autocomplete
-
-
-### 5. Dependency Injection
-
-Dependencies passed through constructor:
-
-```kotlin
-class ShowRepositoryImpl(
-    private val apiClient: KurozoraApiClient // Injected
-) : ShowRepository
-```
-
-**Benefits**:
-
-- Testability
-- Loose coupling
-- Easy to swap implementations
-- Works with DI frameworks (Hilt, Koin)
-
-
-## Data Flow
-
-### Request Flow
-
-```plaintext
-User Action
-    │
-    ▼
-ViewModel calls Repository
-    │
-    ▼
-Repository calls ApiClient
-    │
-    ▼
-ApiClient checks Cache ──► Cache Hit ──► Return cached data
-    │
-    │ Cache Miss
-    ▼
-ApiClient makes HTTP request
-    │
-    ▼
-Ktor Client with interceptors
-    │
-    ▼
-Server Response
-    │
-    ▼
-JSON Deserialization
-    │
-    ▼
-ApiClient caches response
-    │
-    ▼
-Return Result<T> to Repository
-    │
-    ▼
-Return Result<T> to ViewModel
-    │
-    ▼
-ViewModel updates UI State
-    │
-    ▼
-Compose recomposes UI
-```
-
-### Error Flow
-
-```plaintext
-Network/Server Error
-    │
-    ▼
-HttpResponseValidator catches error
-    │
-    ▼
-Transform to KurozoraError
-    │
-    ▼
-Wrap in Result.Error
-    │
-    ▼
-Return to caller
-    │
-    ▼
-Handle with when/onError
-```
-
-## Threading Model
-
-KurozoraKit uses Kotlin Coroutines for async operations:
-
-- All repository methods are `suspend` functions
-- API calls run on `Dispatchers.IO` (handled by Ktor)
-- Cache operations are thread-safe
-- No blocking operations on main thread
-
-
-**Example**:
-
-```kotlin
-viewModelScope.launch {
-    // Runs on Dispatchers.Main
-    val result = kurozoraKit.show().getShows()
-    // API call automatically switches to IO dispatcher
-    
-    when (result) {
-        is Result.Success -> updateUI(result.data)
-        is Result.Error -> showError(result.error)
-    }
-}
-```
-
-## Performance Considerations
-
-### 1. Caching Strategy
-
-Multi-tier caching minimizes network requests:
-
-```plaintext
-Request → Memory Cache (μs) → File Cache (ms) → Network (s)
-```
-
-### 2. Connection Pooling
-
-Ktor client maintains HTTP connection pool for efficiency.
-
-### 3. JSON Parsing
-
-Kotlinx Serialization provides fast, compile-time safe parsing.
-
-### 4. Coroutines
-
-Non-blocking async operations prevent UI freezing.
-
-### 5. Pagination
-
-All list endpoints support pagination to reduce data transfer:
-
-```kotlin
-// Initial request
-val page1 = repository.getShows(limit = 20)
-
-// Next page using cursor
-val page2 = repository.getShows(next = page1.data.links.next)
 ```
 
 ## Testing Architecture
 
-KurozoraKit is designed for testability:
+### Unit Testing with Built-in Mock Mode
 
-### Repository Testing
+Use `KurozoraKit.mock { ... }` to exercise real repositories, serialization, and stateful mutations with zero network I/O:
 
 ```kotlin
-class ShowRepositoryTest {
-    private val mockApiClient = mockk<KurozoraApiClient>()
-    private val repository = ShowRepositoryImpl(mockApiClient)
-    
+import kotlinx.coroutines.test.runTest
+import kurozorakit.core.KurozoraKit
+import kurozorakit.data.enums.KKLibrary
+import kotlin.test.Test
+import kotlin.test.assertTrue
+
+class LibraryFlowTest {
     @Test
-    fun `getShows returns success`() = runTest {
-        // Given
-        coEvery { mockApiClient.get(...) } returns 
-            Result.Success(mockResponse)
-        
-        // When
-        val result = repository.getShows()
-        
-        // Then
+    fun `adds show to library offline`() = runTest {
+        val kit = KurozoraKit.mock()
+
+        val result = kit.user().addToLibrary(
+            libraryKind = KKLibrary.Kind.SHOWS,
+            libraryStatus = KKLibrary.Status.INPROGRESS,
+            modelIDs = listOf("1")
+        )
+
         assertTrue(result.isSuccess)
+        kit.mockState?.reset()
     }
 }
 ```
 
-### Integration Testing
+### Unit Testing with Mocked `KurozoraApiClient`
 
-```kotlin
-@Test
-fun `fetch shows end-to-end`() = runTest {
-    val kurozoraKit = KurozoraKit.Builder()
-        .apiKey(TEST_API_KEY)
-        .platform(TestPlatform)
-        .build()
-    
-    val result = kurozoraKit.show().getShows(limit = 5)
-    
-    assertTrue(result.isSuccess)
-    assertEquals(5, result.getOrNull()?.data?.size)
-}
-```
+Repository interfaces in `:domain` can also be mocked directly with MockK or fakes, or backed by a custom Ktor `MockEngine` passed to `Builder.httpClientEngine(...)`.
 
 ## Next Steps
 
-- [Builder Pattern](builder-pattern) - Deep dive into configuration
-- [Result Handling](result-handling) - Learn about Result type
-<!-- - [Caching Architecture](caching/architecture) - Understand caching system -->
-<!-- - [Best Practices](best-practices/error-handling) - Follow recommended patterns -->
+- [Builder Pattern](/sdk-kotlin/builder-pattern) — Deep dive into `KurozoraKit.Builder`
+- [Mock Mode](/sdk-kotlin/mock-mode) — Stateful offline simulation and testing patterns
+- [Result Handling](/sdk-kotlin/result-handling) — Working with `Result<T>`
+- [Error Handling](/sdk-kotlin/error-handling) — Handling all 9 `KurozoraError` subtypes

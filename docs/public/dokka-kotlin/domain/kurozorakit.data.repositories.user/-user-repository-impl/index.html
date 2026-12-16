@@ -1,0 +1,914 @@
+<!doctype html>
+<html class="no-js">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>UserRepositoryImpl</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg">    <script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js","js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+    if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+            document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+    } else {
+        const savedDarkMode = JSON.parse(storage)
+        if(savedDarkMode === true) {
+            document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+    }
+    </script>
+<script type="text/javascript" src="https://unpkg.com/kotlin-playground@1/dist/playground.min.js" async></script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../styles/font-jb-sans-auto.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/clipboard.js" async></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../scripts/symbol-parameters-wrapper_deferred.js" defer></script></head>
+<body>
+    <div class="root">
+<nav class="navigation" id="navigation-wrapper">
+    <div class="navigation--inner">
+        <div class="navigation-title">
+            <button class="menu-toggle" id="menu-toggle" type="button">toggle menu</button>
+            <div class="library-name">
+<a class="library-name--link" href="../../../index.html">
+                            KurozoraKit SDK
+                    </a>            </div>
+            <div class="library-version">2.0.0
+            </div>
+        </div>
+        <div class="filter-section" id="filter-section">
+                <button class="platform-tag platform-selector jvm-like" data-active="" data-filter=":domain:dokkaHtmlPartial/main">jvm</button>
+        </div>
+    </div>
+    <div class="navigation-controls">
+        <button class="navigation-controls--btn navigation-controls--theme" id="theme-toggle-button" type="button">switch theme</button>
+        <div class="navigation-controls--btn navigation-controls--search" id="searchBar" role="button">search in API</div>
+    </div>
+</nav>
+        <div id="container">
+            <div class="sidebar" id="leftColumn">
+                <div class="sidebar--inner" id="sideMenu"></div>
+            </div>
+            <div id="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="domain::kurozorakit.data.repositories.user/UserRepositoryImpl///PointingToDeclaration//-1964647164">
+  <div class="breadcrumbs"><a href="../../index.html">domain</a><span class="delimiter">/</span><a href="../index.html">kurozorakit.data.repositories.user</a><span class="delimiter">/</span><span class="current">UserRepositoryImpl</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>User</span><wbr><span>Repository</span><wbr><span><span>Impl</span></span></h1>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">class </span><a href="index.html">UserRepositoryImpl</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">apiClient<span class="token operator">: </span><a href="../../../api/kurozorakit.api/-kurozora-api-client/index.html">KurozoraApiClient</a></span></span><span class="token punctuation">)</span> : <a href="../-user-repository/index.html">UserRepository</a></div><p class="paragraph">Implementation of <a href="../-user-repository/index.html">UserRepository</a> that utilizes <a href="../../../api/kurozorakit.api/-kurozora-api-client/index.html">KurozoraApiClient</a> directly to manage the user's profile, library, favorites, and session information.</p></div></div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="CONSTRUCTOR">
+        <h2 class="">Constructors</h2>
+        <div class="table"><a data-name="990162418%2FConstructors%2F-1964647164" anchor-label="UserRepositoryImpl" id="990162418%2FConstructors%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-togglable="CONSTRUCTOR" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-user-repository-impl.html"><span>User</span><wbr><span>Repository</span><wbr><span><span>Impl</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="990162418%2FConstructors%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">apiClient<span class="token operator">: </span><a href="../../../api/kurozorakit.api/-kurozora-api-client/index.html">KurozoraApiClient</a></span></span><span class="token punctuation">)</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="">Functions</h2>
+        <div class="table"><a data-name="2140128685%2FFunctions%2F-1964647164" anchor-label="addToLibrary" id="2140128685%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="add-to-library.html"><span>add</span><wbr><span>To</span><wbr><span><span>Library</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2140128685%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="add-to-library.html"><span class="token function">addToLibrary</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">libraryKind<span class="token operator">: </span><a href="../../../data/kurozorakit.data.enums/-k-k-library/-kind/index.html">KKLibrary.Kind</a><span class="token punctuation">, </span></span><span class="parameter ">libraryStatus<span class="token operator">: </span><a href="../../../data/kurozorakit.data.enums/-k-k-library/-status/index.html">KKLibrary.Status</a><span class="token punctuation">, </span></span><span class="parameter ">modelIDs<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.library/-library-update-response/index.html">LibraryUpdateResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Adds one or more media items to the user's library with an initial status.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-233544541%2FFunctions%2F-1964647164" anchor-label="clearMyLibrary" id="-233544541%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="clear-my-library.html"><span>clear</span><wbr><span>My</span><wbr><span><span>Library</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-233544541%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="clear-my-library.html"><span class="token function">clearMyLibrary</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">libraryKind<span class="token operator">: </span><a href="../../../data/kurozorakit.data.enums/-k-k-library/-kind/index.html">KKLibrary.Kind</a><span class="token punctuation">, </span></span><span class="parameter ">password<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Nukes an entire library category. Requires password confirmation for safety.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="876585590%2FFunctions%2F-1964647164" anchor-label="deleteAccessToken" id="876585590%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="delete-access-token.html"><span>delete</span><wbr><span>Access</span><wbr><span><span>Token</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="876585590%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="delete-access-token.html"><span class="token function">deleteAccessToken</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">accessToken<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Revokes a specific access token, effectively logging out that instance/device.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-753383874%2FFunctions%2F-1964647164" anchor-label="deleteAccessTokens" id="-753383874%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="delete-access-tokens.html"><span>delete</span><wbr><span>Access</span><wbr><span><span>Tokens</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-753383874%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="delete-access-tokens.html"><span class="token function">deleteAccessTokens</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">password<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">identities<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Revokes multiple access tokens using password confirmation.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1206560836%2FFunctions%2F-1964647164" anchor-label="deleteAllMyNotifications" id="-1206560836%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="delete-all-my-notifications.html"><span>delete</span><wbr><span>All</span><wbr><span>My</span><wbr><span><span>Notifications</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1206560836%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="delete-all-my-notifications.html"><span class="token function">deleteAllMyNotifications</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Permanently deletes all notifications belonging to the authenticated user.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2088074556%2FFunctions%2F-1964647164" anchor-label="deleteMyNotification" id="-2088074556%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="delete-my-notification.html"><span>delete</span><wbr><span>My</span><wbr><span><span>Notification</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2088074556%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="delete-my-notification.html"><span class="token function">deleteMyNotification</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">notificationId<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Permanently deletes a single notification.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="775345937%2FFunctions%2F-1964647164" anchor-label="deleteMyNotifications" id="775345937%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="delete-my-notifications.html"><span>delete</span><wbr><span>My</span><wbr><span><span>Notifications</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="775345937%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="delete-my-notifications.html"><span class="token function">deleteMyNotifications</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">notificationIds<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Permanently deletes multiple notifications in a single call.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1246390667%2FFunctions%2F-1964647164" anchor-label="deleteMySession" id="1246390667%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="delete-my-session.html"><span>delete</span><wbr><span>My</span><wbr><span><span>Session</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1246390667%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="delete-my-session.html"><span class="token function">deleteMySession</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">sessionId<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Terminates a specific active session.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1582066605%2FFunctions%2F-1964647164" anchor-label="deleteMySessions" id="-1582066605%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="delete-my-sessions.html"><span>delete</span><wbr><span>My</span><wbr><span><span>Sessions</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1582066605%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="delete-my-sessions.html"><span class="token function">deleteMySessions</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">password<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">identities<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Terminates multiple active sessions using password confirmation.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-283816981%2FFunctions%2F-1964647164" anchor-label="downloadMyReminders" id="-283816981%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="download-my-reminders.html"><span>download</span><wbr><span>My</span><wbr><span><span>Reminders</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-283816981%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="download-my-reminders.html"><span class="token function">downloadMyReminders</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-byte-array/index.html">ByteArray</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Exports all reminders as a file (iCal format).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-962014271%2FFunctions%2F-1964647164" anchor-label="getAccessToken" id="-962014271%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-access-token.html"><span>get</span><wbr><span>Access</span><wbr><span><span>Token</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-962014271%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="get-access-token.html"><span class="token function">getAccessToken</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">accessToken<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.user.tokens/-access-token-response/index.html">AccessTokenResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Retrieves specific details for a single access token.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1592941286%2FFunctions%2F-1964647164" anchor-label="getAccessTokens" id="-1592941286%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-access-tokens.html"><span>get</span><wbr><span>Access</span><wbr><span><span>Tokens</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1592941286%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="get-access-tokens.html"><span class="token function">getAccessTokens</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">next<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">limit<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.user.tokens/-access-token-response/index.html">AccessTokenResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Fetches all active access tokens associated with the user account.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1441168212%2FFunctions%2F-1964647164" anchor-label="getMyAchievements" id="-1441168212%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-my-achievements.html"><span>get</span><wbr><span>My</span><wbr><span><span>Achievements</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1441168212%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="get-my-achievements.html"><span class="token function">getMyAchievements</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">next<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">limit<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.user.achievement/-achievement-response/index.html">AchievementResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Retrieves achievements for the authenticated user.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="145831876%2FFunctions%2F-1964647164" anchor-label="getMyBlockedList" id="145831876%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-my-blocked-list.html"><span>get</span><wbr><span>My</span><wbr><span>Blocked</span><wbr><span><span>List</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="145831876%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="get-my-blocked-list.html"><span class="token function">getMyBlockedList</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">next<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">limit<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.user/-user-identity-response/index.html">UserIdentityResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Retrieves a paginated list of users blocked by the current account.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2069028526%2FFunctions%2F-1964647164" anchor-label="getMyDigest" id="-2069028526%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-my-digest.html"><span>get</span><wbr><span>My</span><wbr><span><span>Digest</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2069028526%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="get-my-digest.html"><span class="token function">getMyDigest</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.digest/-weekly-digest-section-response/index.html">WeeklyDigestSectionResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Fetches the authenticated user's full weekly digest.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1056513670%2FFunctions%2F-1964647164" anchor-label="getMyDigestSection" id="1056513670%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-my-digest-section.html"><span>get</span><wbr><span>My</span><wbr><span>Digest</span><wbr><span><span>Section</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1056513670%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="get-my-digest-section.html"><span class="token function">getMyDigestSection</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">section<span class="token operator">: </span><a href="../../../data/kurozorakit.data.enums/-weekly-digest-section-type/index.html">WeeklyDigestSectionType</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.digest/-weekly-digest-section-response/index.html">WeeklyDigestSectionResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Fetches a single section of the authenticated user's weekly digest.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1781124880%2FFunctions%2F-1964647164" anchor-label="getMyFavorites" id="-1781124880%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-my-favorites.html"><span>get</span><wbr><span>My</span><wbr><span><span>Favorites</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1781124880%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="get-my-favorites.html"><span class="token function">getMyFavorites</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">libraryKind<span class="token operator">: </span><a href="../../../data/kurozorakit.data.enums/-k-k-library/-kind/index.html">KKLibrary.Kind</a><span class="token punctuation">, </span></span><span class="parameter ">next<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">limit<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.favorite.library/-favorite-library-response/index.html">FavoriteLibraryResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Retrieves the user's favorite items within a specific library kind (e.g., Favorite Anime).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-36801262%2FFunctions%2F-1964647164" anchor-label="getMyFeedMessages" id="-36801262%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-my-feed-messages.html"><span>get</span><wbr><span>My</span><wbr><span>Feed</span><wbr><span><span>Messages</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-36801262%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="get-my-feed-messages.html"><span class="token function">getMyFeedMessages</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">next<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">limit<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.feed.message/-feed-message-identity-response/index.html">FeedMessageIdentityResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Retrieves a list of social feed messages authored by the current user.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-913503057%2FFunctions%2F-1964647164" anchor-label="getMyFollowers" id="-913503057%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-my-followers.html"><span>get</span><wbr><span>My</span><wbr><span><span>Followers</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-913503057%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="get-my-followers.html"><span class="token function">getMyFollowers</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">next<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">limit<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.user/-user-identity-response/index.html">UserIdentityResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Retrieves a paginated list of users following the current account.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="479200299%2FFunctions%2F-1964647164" anchor-label="getMyFollowing" id="479200299%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-my-following.html"><span>get</span><wbr><span>My</span><wbr><span><span>Following</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="479200299%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="get-my-following.html"><span class="token function">getMyFollowing</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">next<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">limit<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.user/-user-identity-response/index.html">UserIdentityResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Retrieves a paginated list of users the current account is following.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1528962610%2FFunctions%2F-1964647164" anchor-label="getMyLibrary" id="1528962610%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-my-library.html"><span>get</span><wbr><span>My</span><wbr><span><span>Library</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1528962610%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="get-my-library.html"><span class="token function">getMyLibrary</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">libraryKind<span class="token operator">: </span><a href="../../../data/kurozorakit.data.enums/-k-k-library/-kind/index.html">KKLibrary.Kind</a><span class="token punctuation">, </span></span><span class="parameter ">libraryStatus<span class="token operator">: </span><a href="../../../data/kurozorakit.data.enums/-k-k-library/-status/index.html">KKLibrary.Status</a><span class="token punctuation">, </span></span><span class="parameter ">sortType<span class="token operator">: </span><a href="../../../data/kurozorakit.data.enums/-k-k-library/-sort-type/index.html">KKLibrary.SortType</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">sortOption<span class="token operator">: </span><a href="../../../data/kurozorakit.data.enums/-k-k-library/-option/index.html">KKLibrary.Option</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">next<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">limit<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.library/-library-response/index.html">LibraryResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Fetches the user's personal collection filtered by kind (Anime/Manga) and status (Watching/Completed).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2098607719%2FFunctions%2F-1964647164" anchor-label="getMyNotification" id="-2098607719%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-my-notification.html"><span>get</span><wbr><span>My</span><wbr><span><span>Notification</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2098607719%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="get-my-notification.html"><span class="token function">getMyNotification</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">notificationId<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.user.notification/-single-notification-response/index.html">SingleNotificationResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Fetches detailed information about a specific notification.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1578832318%2FFunctions%2F-1964647164" anchor-label="getMyNotifications" id="-1578832318%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-my-notifications.html"><span>get</span><wbr><span>My</span><wbr><span><span>Notifications</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1578832318%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="get-my-notifications.html"><span class="token function">getMyNotifications</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">next<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">limit<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.user.notification/-user-notification-response/index.html">UserNotificationResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Retrieves the current user's notification inbox.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1860443771%2FFunctions%2F-1964647164" anchor-label="getMyProfile" id="1860443771%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-my-profile.html"><span>get</span><wbr><span>My</span><wbr><span><span>Profile</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1860443771%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="get-my-profile.html"><span class="token function">getMyProfile</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.user/-user-response/index.html">UserResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Retrieves the private profile details of the currently authenticated user.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="522545750%2FFunctions%2F-1964647164" anchor-label="getMyRecapDetails" id="522545750%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-my-recap-details.html"><span>get</span><wbr><span>My</span><wbr><span>Recap</span><wbr><span><span>Details</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="522545750%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="get-my-recap-details.html"><span class="token function">getMyRecapDetails</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">year<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">month<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.recap.item/-recap-item-response/index.html">RecapItemResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Fetches detailed recap items for a specific recap period.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1872416382%2FFunctions%2F-1964647164" anchor-label="getMyRecaps" id="-1872416382%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-my-recaps.html"><span>get</span><wbr><span>My</span><wbr><span><span>Recaps</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1872416382%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="get-my-recaps.html"><span class="token function">getMyRecaps</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.recap/-recap-response/index.html">RecapResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Retrieves a list of available monthly or yearly "Recaps" of the user's activity.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-79685069%2FFunctions%2F-1964647164" anchor-label="getMyRecapStats" id="-79685069%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-my-recap-stats.html"><span>get</span><wbr><span>My</span><wbr><span>Recap</span><wbr><span><span>Stats</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-79685069%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="get-my-recap-stats.html"><span class="token function">getMyRecapStats</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">year<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">month<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.recap.stat/-recap-stat-response/index.html">RecapStatResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Fetches aggregated recap statistics for a specific recap period.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1278662950%2FFunctions%2F-1964647164" anchor-label="getMyReminders" id="-1278662950%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-my-reminders.html"><span>get</span><wbr><span>My</span><wbr><span><span>Reminders</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1278662950%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="get-my-reminders.html"><span class="token function">getMyReminders</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">libraryKind<span class="token operator">: </span><a href="../../../data/kurozorakit.data.enums/-k-k-library/-kind/index.html">KKLibrary.Kind</a><span class="token punctuation">, </span></span><span class="parameter ">next<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">limit<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.user.reminder.library/-reminder-library-response/index.html">ReminderLibraryResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Retrieves the user's active reminders for upcoming episodes or releases.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1391406731%2FFunctions%2F-1964647164" anchor-label="getMyReviews" id="-1391406731%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-my-reviews.html"><span>get</span><wbr><span>My</span><wbr><span><span>Reviews</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1391406731%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="get-my-reviews.html"><span class="token function">getMyReviews</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">next<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">limit<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.review/-review-response/index.html">ReviewResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Retrieves a paginated list of reviews written by the authenticated user.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-212504170%2FFunctions%2F-1964647164" anchor-label="getMySession" id="-212504170%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-my-session.html"><span>get</span><wbr><span>My</span><wbr><span><span>Session</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-212504170%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="get-my-session.html"><span class="token function">getMySession</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">sessionId<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.user.session/-session-response/index.html">SessionResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Gets detailed metadata for a specific session (IP, Device, Location).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1578166629%2FFunctions%2F-1964647164" anchor-label="getMySessions" id="1578166629%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-my-sessions.html"><span>get</span><wbr><span>My</span><wbr><span><span>Sessions</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1578166629%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="get-my-sessions.html"><span class="token function">getMySessions</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">next<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">limit<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.user.session/-session-identity-response/index.html">SessionIdentityResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Lists active login sessions and devices currently using the account.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="542132627%2FFunctions%2F-1964647164" anchor-label="getMySettings" id="542132627%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-my-settings.html"><span>get</span><wbr><span>My</span><wbr><span><span>Settings</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="542132627%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="get-my-settings.html"><span class="token function">getMySettings</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.user.settings/-user-setting-response/index.html">UserSettingResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Retrieves the authenticated user's preference settings.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1738396110%2FFunctions%2F-1964647164" anchor-label="getMyUpNextEpisodes" id="1738396110%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-my-up-next-episodes.html"><span>get</span><wbr><span>My</span><wbr><span>Up</span><wbr><span>Next</span><wbr><span><span>Episodes</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1738396110%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="get-my-up-next-episodes.html"><span class="token function">getMyUpNextEpisodes</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">modelId<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">next<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">limit<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.episode/-episode-identity-response/index.html">EpisodeIdentityResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Retrieves the user's "Up Next" unwatched episodes across tracked shows.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-313243204%2FFunctions%2F-1964647164" anchor-label="getMyWatchedEpisodes" id="-313243204%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-my-watched-episodes.html"><span>get</span><wbr><span>My</span><wbr><span>Watched</span><wbr><span><span>Episodes</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-313243204%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="get-my-watched-episodes.html"><span class="token function">getMyWatchedEpisodes</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">modelId<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">next<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">limit<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.episode/-episode-identity-response/index.html">EpisodeIdentityResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Retrieves the user's watched episodes list, optionally scoped to a single show.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1354151056%2FFunctions%2F-1964647164" anchor-label="getUserAchievements" id="-1354151056%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-user-achievements.html"><span>get</span><wbr><span>User</span><wbr><span><span>Achievements</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1354151056%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="get-user-achievements.html"><span class="token function">getUserAchievements</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">userId<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">next<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">limit<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.user.achievement/-achievement-response/index.html">AchievementResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Fetches the achievements available to the specified user, including each achievement's locked or unlocked state.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1228199923%2FFunctions%2F-1964647164" anchor-label="getUserNotes" id="-1228199923%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-user-notes.html"><span>get</span><wbr><span>User</span><wbr><span><span>Notes</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1228199923%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="get-user-notes.html"><span class="token function">getUserNotes</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">userId<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">kind<span class="token operator">: </span><a href="../../../data/kurozorakit.data.enums/-review-kind/index.html">ReviewKind</a><span class="token punctuation">, </span></span><span class="parameter ">ids<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.user.note/-user-note-overlay-response/index.html">UserNoteOverlayResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Retrieves the user's personal notes overlay for the requested model IDs (<code class="lang-kotlin">GET /users/{id}/notes</code>). Batches larger than 50 IDs are automatically chunked and merged.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1527234950%2FFunctions%2F-1964647164" anchor-label="getUsers" id="-1527234950%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-users.html"><span>get</span><wbr><span><span>Users</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1527234950%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="get-users.html"><span class="token function">getUsers</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">ids<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.user/-user-response/index.html">UserResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Batch-fetches full user profiles by a list of identifiers (<code class="lang-kotlin">GET /users?ids=...</code>).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-851767518%2FFunctions%2F-1964647164" anchor-label="getUserTimeout" id="-851767518%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-user-timeout.html"><span>get</span><wbr><span>User</span><wbr><span><span>Timeout</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-851767518%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="get-user-timeout.html"><span class="token function">getUserTimeout</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">userId<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.user.timeout/-timeout-response/index.html">TimeoutResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Retrieves the active moderation timeout for the specified user (<code class="lang-kotlin">GET /users/{id}/timeout</code>). Requires moderator/admin privileges.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="473759618%2FFunctions%2F-1964647164" anchor-label="getUserWatchedEpisodes" id="473759618%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-user-watched-episodes.html"><span>get</span><wbr><span>User</span><wbr><span>Watched</span><wbr><span><span>Episodes</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="473759618%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="get-user-watched-episodes.html"><span class="token function">getUserWatchedEpisodes</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">userId<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">episodeIds<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.user.watched/-watched-overlay-response/index.html">WatchedOverlayResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Retrieves the user's watched-episode overlay (playback state, progress, position, rewatch count) for the requested episode public IDs (<code class="lang-kotlin">GET /users/{id}/watched</code>). Batches larger than 50 IDs are automatically chunked and merged.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1639920127%2FFunctions%2F-1964647164" anchor-label="importToLibrary" id="-1639920127%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="import-to-library.html"><span>import</span><wbr><span>To</span><wbr><span><span>Library</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1639920127%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="import-to-library.html"><span class="token function">importToLibrary</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">libraryKind<span class="token operator">: </span><a href="../../../data/kurozorakit.data.enums/-k-k-library/-kind/index.html">KKLibrary.Kind</a><span class="token punctuation">, </span></span><span class="parameter ">service<span class="token operator">: </span><a href="../../../data/kurozorakit.data.models.misc/-library-import/-service/index.html">LibraryImport.Service</a><span class="token punctuation">, </span></span><span class="parameter ">behavior<span class="token operator">: </span><a href="../../../data/kurozorakit.data.models.misc/-library-import/-behavior/index.html">LibraryImport.Behavior</a><span class="token punctuation">, </span></span><span class="parameter ">xmlBytes<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-byte-array/index.html">ByteArray</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.misc/-library-import/index.html">LibraryImport</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Imports library data from external services (e.g., MyAnimeList, AniList).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-984680044%2FFunctions%2F-1964647164" anchor-label="issueUserTimeout" id="-984680044%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="issue-user-timeout.html"><span>issue</span><wbr><span>User</span><wbr><span><span>Timeout</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-984680044%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="issue-user-timeout.html"><span class="token function">issueUserTimeout</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">userId<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">duration<span class="token operator">: </span><a href="../../../data/kurozorakit.data.enums/-timeout-duration/index.html">TimeoutDuration</a><span class="token punctuation">, </span></span><span class="parameter ">reason<span class="token operator">: </span><a href="../../../data/kurozorakit.data.enums/-timeout-reason/index.html">TimeoutReason</a><span class="token punctuation">, </span></span><span class="parameter ">note<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.user.timeout/-timeout-response/index.html">TimeoutResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Issues a moderation timeout against the specified user (<code class="lang-kotlin">POST /users/{id}/timeout</code>). Requires moderator/admin privileges.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-901933342%2FFunctions%2F-1964647164" anchor-label="removeFromMyLibrary" id="-901933342%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="remove-from-my-library.html"><span>remove</span><wbr><span>From</span><wbr><span>My</span><wbr><span><span>Library</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-901933342%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="remove-from-my-library.html"><span class="token function">removeFromMyLibrary</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">libraryKind<span class="token operator">: </span><a href="../../../data/kurozorakit.data.enums/-k-k-library/-kind/index.html">KKLibrary.Kind</a><span class="token punctuation">, </span></span><span class="parameter ">modelIDs<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.library/-library-update-response/index.html">LibraryUpdateResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Removes one or more items from the user's library.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1816883804%2FFunctions%2F-1964647164" anchor-label="revokeUserTimeout" id="1816883804%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="revoke-user-timeout.html"><span>revoke</span><wbr><span>User</span><wbr><span><span>Timeout</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1816883804%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="revoke-user-timeout.html"><span class="token function">revokeUserTimeout</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">userId<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Revokes the active moderation timeout on the specified user (<code class="lang-kotlin">DELETE /users/{id}/timeout</code>). Requires moderator/admin privileges.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2105103032%2FFunctions%2F-1964647164" anchor-label="setMyNote" id="2105103032%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="set-my-note.html"><span>set</span><wbr><span>My</span><wbr><span><span>Note</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2105103032%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="set-my-note.html"><span class="token function">setMyNote</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">kind<span class="token operator">: </span><a href="../../../data/kurozorakit.data.enums/-review-kind/index.html">ReviewKind</a><span class="token punctuation">, </span></span><span class="parameter ">modelId<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">body<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.user.note/-user-note-response/index.html">UserNoteResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Creates, updates, or clears (when <a href="set-my-note.html">body</a> is null or blank) the authenticated user's personal note on a catalog item (<code class="lang-kotlin">POST /me/notes</code>).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="468164484%2FFunctions%2F-1964647164" anchor-label="submitTimeoutAppeal" id="468164484%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="submit-timeout-appeal.html"><span>submit</span><wbr><span>Timeout</span><wbr><span><span>Appeal</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="468164484%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="submit-timeout-appeal.html"><span class="token function">submitTimeoutAppeal</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">message<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.user.timeout/-timeout-response/index.html">TimeoutResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Submits a moderation appeal for the authenticated user's active timeout.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1975796705%2FFunctions%2F-1964647164" anchor-label="syncMyLibrary" id="-1975796705%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="sync-my-library.html"><span>sync</span><wbr><span>My</span><wbr><span><span>Library</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1975796705%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="sync-my-library.html"><span class="token function">syncMyLibrary</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">since<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin.collections/-map/index.html">Map</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.library/-library-sync-cursor/index.html">LibrarySyncCursor</a><span class="token operator">&gt;</span><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">streams<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">&gt;</span><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">limit<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.library/-library-sync-response/index.html">LibrarySyncResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Performs a delta synchronization of the authenticated user's library state (<code class="lang-kotlin">POST /me/library/sync</code>).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1737416189%2FFunctions%2F-1964647164" anchor-label="updateAccessToken" id="1737416189%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="update-access-token.html"><span>update</span><wbr><span>Access</span><wbr><span><span>Token</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1737416189%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="update-access-token.html"><span class="token function">updateAccessToken</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">accessToken<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">apnDeviceToken<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Links an APNs (Apple Push Notification) device token to an access token for push services.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="785868128%2FFunctions%2F-1964647164" anchor-label="updateMyFavorites" id="785868128%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="update-my-favorites.html"><span>update</span><wbr><span>My</span><wbr><span><span>Favorites</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="785868128%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="update-my-favorites.html"><span class="token function">updateMyFavorites</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">libraryKind<span class="token operator">: </span><a href="../../../data/kurozorakit.data.enums/-k-k-library/-kind/index.html">KKLibrary.Kind</a><span class="token punctuation">, </span></span><span class="parameter ">modelIDs<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">isFavorited<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.favorite/-favorite-response/index.html">FavoriteResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Updates or toggles the favorite status for one or more media items.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1210207010%2FFunctions%2F-1964647164" anchor-label="updateMyLibrary" id="1210207010%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="update-my-library.html"><span>update</span><wbr><span>My</span><wbr><span><span>Library</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1210207010%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="update-my-library.html"><span class="token function">updateMyLibrary</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">libraryKind<span class="token operator">: </span><a href="../../../data/kurozorakit.data.enums/-k-k-library/-kind/index.html">KKLibrary.Kind</a><span class="token punctuation">, </span></span><span class="parameter ">modelIDs<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">rewatchCount<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">isHidden<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.library/-library-update-response/index.html">LibraryUpdateResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Updates specific library entry metadata like rewatch counts or visibility settings for one or more items.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="96195008%2FFunctions%2F-1964647164" anchor-label="updateMyNotification" id="96195008%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="update-my-notification.html"><span>update</span><wbr><span>My</span><wbr><span><span>Notification</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="96195008%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="update-my-notification.html"><span class="token function">updateMyNotification</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">notificationID<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">readStatus<span class="token operator">: </span><a href="../../../data/kurozorakit.data.enums/-read-status/index.html">ReadStatus</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.user.notification.update/-user-notification-update-response/index.html">UserNotificationUpdateResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Updates the status (Read/Unread) of a notification.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="662022859%2FFunctions%2F-1964647164" anchor-label="updateMyProfile" id="662022859%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="update-my-profile.html"><span>update</span><wbr><span>My</span><wbr><span><span>Profile</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="662022859%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="update-my-profile.html"><span class="token function">updateMyProfile</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">update<span class="token operator">: </span><a href="../../../data/kurozorakit.data.models.user.update/-user-update/index.html">UserUpdate</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.user.update/-user-update-response/index.html">UserUpdateResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Updates the user's profile information (e.g., bio, avatar, display name).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1153517791%2FFunctions%2F-1964647164" anchor-label="updateMySettings" id="1153517791%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="update-my-settings.html"><span>update</span><wbr><span>My</span><wbr><span><span>Settings</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1153517791%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="update-my-settings.html"><span class="token function">updateMySettings</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">scrobbleThreshold<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">discordRichPresenceEnabled<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">discordPresenceImage<span class="token operator">: </span><a href="../../../data/kurozorakit.data.enums/-discord-presence-image/index.html">DiscordPresenceImage</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">discordActivityName<span class="token operator">: </span><a href="../../../data/kurozorakit.data.enums/-discord-activity-name/index.html">DiscordActivityName</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">ratingStyle<span class="token operator">: </span><a href="../../../data/kurozorakit.data.enums/-rating-style/index.html">RatingStyle</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.user.settings/-user-setting-response/index.html">UserSettingResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Updates one or more user preference settings.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2138779007%2FFunctions%2F-1964647164" anchor-label="updateReminderStatus" id="2138779007%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="update-reminder-status.html"><span>update</span><wbr><span>Reminder</span><wbr><span><span>Status</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2138779007%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="update-reminder-status.html"><span class="token function">updateReminderStatus</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">libraryKind<span class="token operator">: </span><a href="../../../data/kurozorakit.data.enums/-k-k-library/-kind/index.html">KKLibrary.Kind</a><span class="token punctuation">, </span></span><span class="parameter ">modelIDs<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">isReminded<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.user.reminder/-reminder-response/index.html">ReminderResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Updates or toggles reminders for one or more media items.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-600612045%2FFunctions%2F-1964647164" anchor-label="updateTimeoutAppeal" id="-600612045%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="update-timeout-appeal.html"><span>update</span><wbr><span>Timeout</span><wbr><span><span>Appeal</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-600612045%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="update-timeout-appeal.html"><span class="token function">updateTimeoutAppeal</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">message<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.user.timeout/-timeout-response/index.html">TimeoutResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Updates an existing moderation appeal for the authenticated user's active timeout.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      <div class="footer">
+        <span class="go-to-top-icon"><a href="#content" id="go-to-top-link"></a></span><span>© 2026 Copyright</span><span class="pull-right"><span>Generated by </span><a href="https://github.com/Kotlin/dokka"><span>dokka</span><span class="padded-icon"></span></a></span>
+      </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

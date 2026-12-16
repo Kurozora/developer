@@ -1,0 +1,284 @@
+<!doctype html>
+<html class="no-js">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>KotodamaRepositoryImpl</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg">    <script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js","js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+    if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+            document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+    } else {
+        const savedDarkMode = JSON.parse(storage)
+        if(savedDarkMode === true) {
+            document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+    }
+    </script>
+<script type="text/javascript" src="https://unpkg.com/kotlin-playground@1/dist/playground.min.js" async></script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../styles/font-jb-sans-auto.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/clipboard.js" async></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../scripts/symbol-parameters-wrapper_deferred.js" defer></script></head>
+<body>
+    <div class="root">
+<nav class="navigation" id="navigation-wrapper">
+    <div class="navigation--inner">
+        <div class="navigation-title">
+            <button class="menu-toggle" id="menu-toggle" type="button">toggle menu</button>
+            <div class="library-name">
+<a class="library-name--link" href="../../../index.html">
+                            KurozoraKit SDK
+                    </a>            </div>
+            <div class="library-version">2.0.0
+            </div>
+        </div>
+        <div class="filter-section" id="filter-section">
+                <button class="platform-tag platform-selector jvm-like" data-active="" data-filter=":domain:dokkaHtmlPartial/main">jvm</button>
+        </div>
+    </div>
+    <div class="navigation-controls">
+        <button class="navigation-controls--btn navigation-controls--theme" id="theme-toggle-button" type="button">switch theme</button>
+        <div class="navigation-controls--btn navigation-controls--search" id="searchBar" role="button">search in API</div>
+    </div>
+</nav>
+        <div id="container">
+            <div class="sidebar" id="leftColumn">
+                <div class="sidebar--inner" id="sideMenu"></div>
+            </div>
+            <div id="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="domain::kurozorakit.data.repositories.kotodama/KotodamaRepositoryImpl///PointingToDeclaration//-1964647164">
+  <div class="breadcrumbs"><a href="../../index.html">domain</a><span class="delimiter">/</span><a href="../index.html">kurozorakit.data.repositories.kotodama</a><span class="delimiter">/</span><span class="current">KotodamaRepositoryImpl</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Kotodama</span><wbr><span>Repository</span><wbr><span><span>Impl</span></span></h1>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">class </span><a href="index.html">KotodamaRepositoryImpl</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">apiClient<span class="token operator">: </span><a href="../../../api/kurozorakit.api/-kurozora-api-client/index.html">KurozoraApiClient</a></span></span><span class="token punctuation">)</span> : <a href="../-kotodama-repository/index.html">KotodamaRepository</a></div><p class="paragraph">Direct <a href="../../../api/kurozorakit.api/-kurozora-api-client/index.html">KurozoraApiClient</a>-backed implementation of <a href="../-kotodama-repository/index.html">KotodamaRepository</a>.</p></div></div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="CONSTRUCTOR">
+        <h2 class="">Constructors</h2>
+        <div class="table"><a data-name="-266637001%2FConstructors%2F-1964647164" anchor-label="KotodamaRepositoryImpl" id="-266637001%2FConstructors%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-togglable="CONSTRUCTOR" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-kotodama-repository-impl.html"><span>Kotodama</span><wbr><span>Repository</span><wbr><span><span>Impl</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-266637001%2FConstructors%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">apiClient<span class="token operator">: </span><a href="../../../api/kurozorakit.api/-kurozora-api-client/index.html">KurozoraApiClient</a></span></span><span class="token punctuation">)</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="">Functions</h2>
+        <div class="table"><a data-name="963578219%2FFunctions%2F-1964647164" anchor-label="abandonGame" id="963578219%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="abandon-game.html"><span>abandon</span><wbr><span><span>Game</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="963578219%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="abandon-game.html"><span class="token function">abandonGame</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">gameId<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">guestToken<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.kotodama/-kotodama-game-response/index.html">KotodamaGameResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Abandons an in-progress game (<code class="lang-kotlin">POST /kotodama/games/{game}/abandon</code>).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1170058089%2FFunctions%2F-1964647164" anchor-label="createVersus" id="-1170058089%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="create-versus.html"><span>create</span><wbr><span><span>Versus</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1170058089%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="create-versus.html"><span class="token function">createVersus</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">wordId<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.kotodama/-kotodama-game-response/index.html">KotodamaGameResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Creates a new versus challenge game with a shareable seed (<code class="lang-kotlin">POST /kotodama/versus</code>). Requires authentication.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-266054068%2FFunctions%2F-1964647164" anchor-label="getArchiveIndex" id="-266054068%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-archive-index.html"><span>get</span><wbr><span>Archive</span><wbr><span><span>Index</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-266054068%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="get-archive-index.html"><span class="token function">getArchiveIndex</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">next<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">limit<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.kotodama/-kotodama-archive-response/index.html">KotodamaArchiveResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Fetches the cursor-paginated archive of past daily puzzles (<code class="lang-kotlin">GET /kotodama/archive</code>). Requires authentication and an active Pro/Subscribed account.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1062991436%2FFunctions%2F-1964647164" anchor-label="getArchivePuzzle" id="1062991436%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-archive-puzzle.html"><span>get</span><wbr><span>Archive</span><wbr><span><span>Puzzle</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1062991436%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="get-archive-puzzle.html"><span class="token function">getArchivePuzzle</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">date<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.kotodama/-kotodama-game-response/index.html">KotodamaGameResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Fetches or resumes a specific past daily puzzle (<code class="lang-kotlin">GET /kotodama/archive/{date}</code>). Requires authentication and an active Pro/Subscribed account.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1790697377%2FFunctions%2F-1964647164" anchor-label="getDaily" id="-1790697377%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-daily.html"><span>get</span><wbr><span><span>Daily</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1790697377%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="get-daily.html"><span class="token function">getDaily</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.kotodama/-kotodama-game-response/index.html">KotodamaGameResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Fetches or resumes today's daily Kotodama puzzle (<code class="lang-kotlin">GET /kotodama/daily</code>). Requires authentication.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-193735492%2FFunctions%2F-1964647164" anchor-label="getDailyLeaderboard" id="-193735492%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-daily-leaderboard.html"><span>get</span><wbr><span>Daily</span><wbr><span><span>Leaderboard</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-193735492%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="get-daily-leaderboard.html"><span class="token function">getDailyLeaderboard</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">date<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">next<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">limit<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.kotodama/-kotodama-leaderboard-response/index.html">KotodamaLeaderboardResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Fetches the daily Kotodama leaderboard (<code class="lang-kotlin">GET /kotodama/leaderboards/daily/{date?}</code>).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="715166018%2FFunctions%2F-1964647164" anchor-label="getGameDetails" id="715166018%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-game-details.html"><span>get</span><wbr><span>Game</span><wbr><span><span>Details</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="715166018%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="get-game-details.html"><span class="token function">getGameDetails</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">gameId<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">guestToken<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.kotodama/-kotodama-game-response/index.html">KotodamaGameResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Fetches the current state of a Kotodama game owned by the caller (<code class="lang-kotlin">GET /kotodama/games/{game}</code>).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1593301339%2FFunctions%2F-1964647164" anchor-label="getMyStats" id="-1593301339%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-my-stats.html"><span>get</span><wbr><span>My</span><wbr><span><span>Stats</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1593301339%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="get-my-stats.html"><span class="token function">getMyStats</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.kotodama/-kotodama-user-stats-response/index.html">KotodamaUserStatsResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Fetches the authenticated user's lifetime Kotodama statistics (<code class="lang-kotlin">GET /kotodama/me/stats</code>). Requires authentication.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1791154139%2FFunctions%2F-1964647164" anchor-label="getStreakLeaderboard" id="-1791154139%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-streak-leaderboard.html"><span>get</span><wbr><span>Streak</span><wbr><span><span>Leaderboard</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1791154139%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="get-streak-leaderboard.html"><span class="token function">getStreakLeaderboard</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">next<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">limit<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.kotodama/-kotodama-streak-response/index.html">KotodamaStreakResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Fetches the all-time streak leaderboard (<code class="lang-kotlin">GET /kotodama/leaderboards/streak</code>).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2003469916%2FFunctions%2F-1964647164" anchor-label="joinVersus" id="-2003469916%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="join-versus.html"><span>join</span><wbr><span><span>Versus</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2003469916%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="join-versus.html"><span class="token function">joinVersus</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">seed<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">guestToken<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.kotodama/-kotodama-game-response/index.html">KotodamaGameResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Joins an existing versus challenge game by its shareable seed (<code class="lang-kotlin">GET /kotodama/versus/{seed}</code>).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1034360062%2FFunctions%2F-1964647164" anchor-label="startUnlimited" id="-1034360062%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="start-unlimited.html"><span>start</span><wbr><span><span>Unlimited</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1034360062%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="start-unlimited.html"><span class="token function">startUnlimited</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">guestToken<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.kotodama/-kotodama-game-response/index.html">KotodamaGameResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Starts a new unlimited practice game (<code class="lang-kotlin">GET /kotodama/unlimited</code>). Supports authenticated users or guest play via <a href="start-unlimited.html">guestToken</a> (<code class="lang-kotlin">X-Kurozora-Guest-Token</code>).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="246583182%2FFunctions%2F-1964647164" anchor-label="submitGuess" id="246583182%2FFunctions%2F-1964647164" data-filterable-set=":domain:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":domain:dokkaHtmlPartial/main" data-filterable-set=":domain:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="submit-guess.html"><span>submit</span><wbr><span><span>Guess</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="246583182%2FFunctions%2F-1964647164"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":domain:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="submit-guess.html"><span class="token function">submitGuess</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">gameId<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">guess<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">guestToken<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../shared/kurozorakit.shared/-result/index.html">Result</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../../../data/kurozorakit.data.models.kotodama/-kotodama-game-response/index.html">KotodamaGameResponse</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Submits a 5-letter guess against an in-progress game (<code class="lang-kotlin">POST /kotodama/games/{game}/guess</code>).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      <div class="footer">
+        <span class="go-to-top-icon"><a href="#content" id="go-to-top-link"></a></span><span>© 2026 Copyright</span><span class="pull-right"><span>Generated by </span><a href="https://github.com/Kotlin/dokka"><span>dokka</span><span class="padded-icon"></span></a></span>
+      </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
