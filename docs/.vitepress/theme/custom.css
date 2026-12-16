@@ -3,9 +3,10 @@
 */
 
 :root {
-  --vp-c-brand-1: #FF9300;
-  --vp-c-brand-2: #e68500;
-  --vp-c-brand-3: #cc7600;
+  /* WCAG AA accessible amber/orange text accents on light backgrounds (>= 4.5:1) */
+  --vp-c-brand-1: #b46000;
+  --vp-c-brand-2: #9e5300;
+  --vp-c-brand-3: #FF9300;
   --vp-c-brand-soft: rgba(255, 147, 0, 0.14);
 
   --vp-c-tip-1: var(--vp-c-brand-1);
@@ -57,15 +58,28 @@
   color: var(--vp-c-brand-1);
 }
 
-/* Button overrides */
+/* Button overrides (dark text on Kurozora orange for WCAG AA/AAA contrast) */
 .VPButton.brand {
-  border-color: var(--vp-c-brand-1);
-  color: #fff;
-  background-color: var(--vp-c-brand-1);
+  border-color: #FF9300;
+  color: #1b1b1f;
+  background-color: #FF9300;
 }
 
 .VPButton.brand:hover {
+  border-color: #e68500;
+  color: #1b1b1f;
+  background-color: #e68500;
+}
+
+.dark .VPButton.brand {
+  border-color: var(--vp-c-brand-1);
+  color: #1b1b1f;
+  background-color: var(--vp-c-brand-1);
+}
+
+.dark .VPButton.brand:hover {
   border-color: var(--vp-c-brand-2);
+  color: #1b1b1f;
   background-color: var(--vp-c-brand-2);
 }
 
