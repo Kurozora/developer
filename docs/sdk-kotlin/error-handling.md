@@ -1,14 +1,36 @@
+---
+description: Handle all 9 KurozoraError subtypes in KurozoraKit v2.0.0 — including OfflineError, toException/fromException, isOnline, onSessionExpired, retry strategies, and Compose UI integration.
+---
+
 # Error Handling
 
-KurozoraKit provides comprehensive error handling through the `KurozoraError` sealed class. This approach gives you detailed information about what went wrong and how to handle it.
+KurozoraKit models every failure through the `KurozoraError` sealed class in `:shared`. Combined with `Result<T>`, this gives you compile-time exhaustive error handling across all 9 error subtypes.
 
-## Error Types
+## All 9 `KurozoraError` Subtypes
 
-KurozoraKit defines 8 specific error types for different failure scenarios:
+### 1. `OfflineError`
 
-### NetworkError
+Returned immediately before any network I/O when `Builder.isOnline` returns `false`.
 
-Occurs when network communication fails.
+```kotlin
+data class OfflineError(
+    override val message: String
+) : KurozoraError()
+```
+
+Configure `isOnline` on `KurozoraKit.Builder` to enable fail-fast offline detection:
+
+```kotlin
+val kurozoraKit = KurozoraKit.Builder()
+    .apiKey(BuildConfig.KUROZORA_API_KEY)
+    .platform(AndroidPlatform)
+    .isOnline { connectivityMonitor.isConnected() }
+    .build()
+```
+
+### 2. `NetworkError`
+
+Occurs when HTTP transport fails with a non-JSON 4xx/5xx response or status code not mapped to a more specific subtype.
 
 ```kotlin
 data class NetworkError(
@@ -17,44 +39,11 @@ data class NetworkError(
 ) : KurozoraError()
 ```
 
-**Common Causes:**
-- No internet connection
-- Server unreachable
-- Connection timeout
-- DNS resolution failure
+Common HTTP status codes: `408` (Request Timeout), `500` (Internal Server Error), `502` (Bad Gateway), `503` (Service Unavailable), `504` (Gateway Timeout).
 
-**HTTP Status Codes:**
-- `408` - Request timeout
-- `500` - Internal server error
-- `502` - Bad gateway
-- `503` - Service unavailable
-- `504` - Gateway timeout
+### 3. `ApiError`
 
-**Example:**
-
-```kotlin
-when (val result = kurozoraKit.show().getShows()) {
-    is Result.Error -> {
-        when (val error = result.error) {
-            is KurozoraError.NetworkError -> {
-                println("Network failed with code: ${error.code}")
-                println("Message: ${error.message}")
-                
-                when (error.code) {
-                    503 -> showMessage("Server is under maintenance")
-                    else -> showMessage("Network error, please try again")
-                }
-            }
-            else -> { /* handle other errors */ }
-        }
-    }
-    is Result.Success -> { /* handle success */ }
-}
-```
-
-### ApiError
-
-Returned by the Kurozora API for business logic errors.
+Returned when the Kurozora server responds with a structured JSON `MetaResponse` containing one or more API errors.
 
 ```kotlin
 data class ApiError(
@@ -63,31 +52,9 @@ data class ApiError(
 ) : KurozoraError()
 ```
 
-**Common Causes:**
-- Invalid request parameters
-- Resource state conflicts
-- Business rule violations
+### 4. `AuthenticationError`
 
-**Example:**
-
-```kotlin
-when (val error = result.errorOrNull()) {
-    is KurozoraError.ApiError -> {
-        println("API Error Code: ${error.code}")
-        println("Message: ${error.message}")
-        
-        when (error.code) {
-            "INVALID_RATING" -> showMessage("Rating must be between 0 and 5")
-            "ALREADY_RATED" -> showMessage("You already rated this show")
-            else -> showMessage(error.message)
-        }
-    }
-}
-```
-
-### AuthenticationError
-
-Occurs when authentication fails or token is invalid.
+Triggered by HTTP `401 Unauthorized` or `403 Forbidden` (invalid API key, expired token, missing credentials, or insufficient permissions).
 
 ```kotlin
 data class AuthenticationError(
@@ -95,31 +62,13 @@ data class AuthenticationError(
 ) : KurozoraError()
 ```
 
-**Common Causes:**
-- Invalid API key
-- Expired authentication token
-- Missing authentication
-- Invalid credentials
+::: tip Centralize 401 Handling with `onSessionExpired`
+When HTTP `401` is received, `KurozoraApiClient` automatically invokes your `Builder.onSessionExpired { ... }` callback before returning `Result.Error(AuthenticationError)`. Handle token cleanup and navigation to sign-in there rather than duplicating it on every screen.
+:::
 
-**Example:**
+### 5. `NotFoundError`
 
-```kotlin
-when (val error = result.errorOrNull()) {
-    is KurozoraError.AuthenticationError -> {
-        println("Auth failed: ${error.message}")
-        
-        // Clear stored credentials
-        tokenProvider.clearToken()
-        
-        // Redirect to login
-        navigateToLogin()
-    }
-}
-```
-
-### NotFoundError
-
-Occurs when a requested resource doesn't exist.
+Triggered by HTTP `404 Not Found` (invalid resource ID or deleted entity).
 
 ```kotlin
 data class NotFoundError(
@@ -127,28 +76,9 @@ data class NotFoundError(
 ) : KurozoraError()
 ```
 
-**HTTP Status Code:** `404`
+### 6. `RateLimitError`
 
-**Common Causes:**
-- Invalid resource ID
-- Resource was deleted
-- Incorrect endpoint
-
-**Example:**
-
-```kotlin
-when (val error = result.errorOrNull()) {
-    is KurozoraError.NotFoundError -> {
-        println("Resource not found: ${error.message}")
-        showMessage("Show not found")
-        navigateBack()
-    }
-}
-```
-
-### RateLimitError
-
-Occurs when API rate limit is exceeded.
+Triggered by HTTP `429 Too Many Requests`, including the optional `Retry-After` header in seconds.
 
 ```kotlin
 data class RateLimitError(
@@ -157,33 +87,9 @@ data class RateLimitError(
 ) : KurozoraError()
 ```
 
-**HTTP Status Code:** `429`
+### 7. `ValidationError`
 
-**Properties:**
-- `retryAfter` - Seconds to wait before retrying (optional)
-
-**Example:**
-
-```kotlin
-when (val error = result.errorOrNull()) {
-    is KurozoraError.RateLimitError -> {
-        val waitTime = error.retryAfter ?: 60
-        println("Rate limited. Retry after $waitTime seconds")
-        
-        showMessage("Too many requests. Please wait $waitTime seconds")
-        
-        // Schedule retry
-        viewModelScope.launch {
-            delay(waitTime * 1000L)
-            retryRequest()
-        }
-    }
-}
-```
-
-### ValidationError
-
-Occurs when input validation fails.
+Triggered when client-side or request input fails validation constraints.
 
 ```kotlin
 data class ValidationError(
@@ -191,38 +97,25 @@ data class ValidationError(
 ) : KurozoraError()
 ```
 
-**Common Causes:**
-- Invalid email format
-- Password too short
-- Required field missing
-- Invalid parameter format
-
-**Example:**
-
 ```kotlin
-suspend fun signUp(email: String, username: String, password: String) {
-    val result = kurozoraKit.auth().signUp(email, username, password)
-    
+suspend fun signUp(username: String, email: String, password: String) {
+    val result = kurozoraKit.auth().signUp(
+        username = username,
+        email = email,
+        password = password
+    )
+
     when (val error = result.errorOrNull()) {
-        is KurozoraError.ValidationError -> {
-            println("Validation failed: ${error.message}")
-            
-            when {
-                error.message.contains("email") -> 
-                    showFieldError("email", error.message)
-                error.message.contains("password") -> 
-                    showFieldError("password", error.message)
-                else -> 
-                    showMessage(error.message)
-            }
-        }
+        is KurozoraError.ValidationError -> showMessage(error.message)
+        is KurozoraError.ApiError -> showMessage(error.message)
+        else -> Unit
     }
 }
 ```
 
-### StorageError
+### 8. `StorageError`
 
-Occurs when cache or storage operations fail.
+Indicates a local persistence failure (for example, inside a custom `TokenProvider` or app storage layer).
 
 ```kotlin
 data class StorageError(
@@ -230,31 +123,9 @@ data class StorageError(
 ) : KurozoraError()
 ```
 
-**Common Causes:**
-- Disk full
-- Permission denied
-- I/O error
-- Corrupted cache file
+### 9. `UnknownError`
 
-**Example:**
-
-```kotlin
-when (val error = result.errorOrNull()) {
-    is KurozoraError.StorageError -> {
-        println("Storage error: ${error.message}")
-        
-        // Try to clear cache
-        kurozoraKit.cacheManager?.clear()
-        
-        // Retry without cache
-        retryWithoutCache()
-    }
-}
-```
-
-### UnknownError
-
-Catch-all for unexpected errors.
+Fallback wrapper for unexpected exceptions (such as JSON deserialization errors or unhandled JVM exceptions), preserving the original `cause`.
 
 ```kotlin
 data class UnknownError(
@@ -263,280 +134,162 @@ data class UnknownError(
 ) : KurozoraError()
 ```
 
-**Properties:**
-- `cause` - Original exception that caused the error
+## Exhaustive Error Handling
 
-**Example:**
-
-```kotlin
-when (val error = result.errorOrNull()) {
-    is KurozoraError.UnknownError -> {
-        println("Unknown error: ${error.message}")
-        
-        // Log full stack trace
-        error.cause?.printStackTrace()
-        
-        // Report to crash analytics
-        analytics.logError(error)
-        
-        showMessage("An unexpected error occurred")
-    }
-}
-```
-
-## Comprehensive Error Handling
-
-Handle all error types systematically:
+Match all 9 subtypes in a single `when` expression:
 
 ```kotlin
+import kurozorakit.shared.KurozoraError
+
 fun handleError(error: KurozoraError) {
     when (error) {
-        is KurozoraError.NetworkError -> {
-            println("Network error: ${error.message} (Code: ${error.code})")
-            showRetryOption("Check your internet connection")
+        is KurozoraError.OfflineError -> {
+            showOfflineBanner(error.message)
         }
-        
+        is KurozoraError.NetworkError -> {
+            showRetryOption("Network error (HTTP ${error.code}): ${error.message}")
+        }
         is KurozoraError.ApiError -> {
-            println("API error: ${error.code} - ${error.message}")
             showMessage(error.message)
         }
-        
         is KurozoraError.AuthenticationError -> {
-            println("Auth error: ${error.message}")
-            clearCredentials()
-            navigateToLogin()
+            // 401 also invokes Builder.onSessionExpired
+            sessionManager.clearLocalSession()
+            navigateToSignIn()
         }
-        
         is KurozoraError.NotFoundError -> {
-            println("Not found: ${error.message}")
             showMessage("Resource not found")
             navigateBack()
         }
-        
         is KurozoraError.RateLimitError -> {
-            println("Rate limited: ${error.message}")
-            val waitTime = error.retryAfter ?: 60
-            showMessage("Please wait $waitTime seconds")
-            scheduleRetry(waitTime)
+            val waitSeconds = error.retryAfter ?: 60
+            showMessage("Too many requests. Please wait ${waitSeconds}s.")
+            scheduleRetry(waitSeconds)
         }
-        
         is KurozoraError.ValidationError -> {
-            println("Validation error: ${error.message}")
             showFormErrors(error.message)
         }
-        
         is KurozoraError.StorageError -> {
-            println("Storage error: ${error.message}")
-            clearCache()
-            showMessage("Storage error, cache cleared")
+            showMessage("Unable to access local storage: ${error.message}")
         }
-        
         is KurozoraError.UnknownError -> {
-            println("Unknown error: ${error.message}")
             error.cause?.printStackTrace()
-            reportError(error)
+            reportUnexpectedError(error)
             showMessage("An unexpected error occurred")
         }
     }
 }
 ```
 
-## Error Recovery Strategies
+## Interoperating with Standard JVM Exceptions
 
-### Retry with Exponential Backoff
-
-```kotlin
-suspend fun <T> retryWithBackoff(
-    maxRetries: Int = 3,
-    initialDelay: Long = 1000,
-    maxDelay: Long = 10000,
-    factor: Double = 2.0,
-    block: suspend () -> Result<T>
-): Result<T> {
-    var currentDelay = initialDelay
-    
-    repeat(maxRetries) { attempt ->
-        val result = block()
-        
-        when (val error = result.errorOrNull()) {
-            is KurozoraError.NetworkError -> {
-                if (attempt < maxRetries - 1) {
-                    delay(currentDelay)
-                    currentDelay = (currentDelay * factor).toLong().coerceAtMost(maxDelay)
-                } else {
-                    return result
-                }
-            }
-            else -> return result
-        }
-    }
-    
-    return block()
-}
-
-// Usage
-val result = retryWithBackoff {
-    kurozoraKit.show().getShows(limit = 20)
-}
-```
-
-### Fallback to Cache
+`:shared` provides bidirectional conversion helpers when integrating with libraries or coroutines expecting standard JVM exceptions:
 
 ```kotlin
-suspend fun loadShowsWithFallback(): List<Show> {
-    val result = kurozoraKit.show().getShows(limit = 20)
-    
-    return when (result) {
-        is Result.Success -> result.data.data
-        is Result.Error -> {
-            when (result.error) {
-                is KurozoraError.NetworkError -> {
-                    // Try to load from cache
-                    loadFromCache() ?: emptyList()
-                }
-                else -> emptyList()
-            }
-        }
-    }
-}
-```
+import kurozorakit.shared.fromException
+import kurozorakit.shared.toException
 
-### Silent Retry with Notification
+// Convert KurozoraError -> standard JVM Exception
+val exception: Exception = error.toException()
+// Mapping:
+//   NetworkError / OfflineError / ApiError -> IOException
+//   AuthenticationError                    -> SecurityException
+//   NotFoundError                          -> NoSuchElementException
+//   ValidationError                        -> IllegalArgumentException
+//   RateLimitError / StorageError / UnknownError -> RuntimeException
 
-```kotlin
-class ShowsViewModel : ViewModel() {
-    private val _retrying = MutableStateFlow(false)
-    val retrying: StateFlow<Boolean> = _retrying
-    
-    suspend fun loadShowsWithAutoRetry() {
-        val result = kurozoraKit.show().getShows(limit = 20)
-        
-        if (result.isError) {
-            val error = result.errorOrNull()!!
-            
-            if (error is KurozoraError.NetworkError) {
-                _retrying.value = true
-                
-                delay(3000)
-                
-                val retryResult = kurozoraKit.show().getShows(limit = 20)
-                _retrying.value = false
-                
-                if (retryResult.isSuccess) {
-                    updateShows(retryResult.getOrNull()!!.data)
-                } else {
-                    showError("Failed after retry")
-                }
-            }
-        }
-    }
-}
+// Recover KurozoraError <- Throwable
+val typedError: KurozoraError = fromException(throwable)
 ```
 
 ## User-Friendly Error Messages
 
-Convert technical errors to user-friendly messages:
+```kotlin
+fun getUserFriendlyMessage(error: KurozoraError): String = when (error) {
+    is KurozoraError.OfflineError ->
+        "You appear to be offline. Check your connection and try again."
+    is KurozoraError.NetworkError -> when (error.code) {
+        in 500..599 -> "Our servers are experiencing issues. Please try again later."
+        408 -> "Request timed out. Please check your connection."
+        else -> "Network error. Please check your internet connection."
+    }
+    is KurozoraError.AuthenticationError ->
+        "Your session has expired. Please sign in again."
+    is KurozoraError.NotFoundError ->
+        "The content you're looking for couldn't be found."
+    is KurozoraError.RateLimitError -> {
+        val waitTime = error.retryAfter ?: 60
+        "You're making too many requests. Please wait $waitTime seconds."
+    }
+    is KurozoraError.ValidationError -> error.message
+    is KurozoraError.ApiError -> error.message
+    is KurozoraError.StorageError ->
+        "Unable to save data locally. Please check your device storage."
+    is KurozoraError.UnknownError ->
+        "Something went wrong. Please try again."
+}
+```
+
+## Error Recovery Strategies
+
+### Automatic SDK Retries + Custom Backoff
+
+`KurozoraApiClient` automatically retries HTTP `5xx` responses and transient `IOException` errors using exponential backoff (configured via `Builder.maxRetries()`, `initialBackoffDelayMs()`, `maxBackoffDelayMs()`, and `backoffFactor()`).
+
+For app-level retry with `RateLimitError` support:
 
 ```kotlin
-fun getUserFriendlyMessage(error: KurozoraError): String {
-    return when (error) {
-        is KurozoraError.NetworkError -> {
-            when (error.code) {
-                in 500..599 -> "Our servers are having issues. Please try again later."
-                408 -> "Request timed out. Please check your connection."
-                else -> "Network error. Please check your internet connection."
+suspend fun <T> retryWithBackoff(
+    maxAttempts: Int = 3,
+    initialDelayMs: Long = 1000,
+    maxDelayMs: Long = 10000,
+    factor: Double = 2.0,
+    block: suspend () -> Result<T>
+): Result<T> {
+    var currentDelay = initialDelayMs
+    repeat(maxAttempts - 1) {
+        val result = block()
+        when (val error = result.errorOrNull()) {
+            is KurozoraError.NetworkError -> {
+                delay(currentDelay)
+                currentDelay = (currentDelay * factor).toLong().coerceAtMost(maxDelayMs)
             }
-        }
-        
-        is KurozoraError.AuthenticationError -> {
-            "Your session has expired. Please login again."
-        }
-        
-        is KurozoraError.NotFoundError -> {
-            "The content you're looking for doesn't exist."
-        }
-        
-        is KurozoraError.RateLimitError -> {
-            val waitTime = error.retryAfter ?: 60
-            "You're making too many requests. Please wait $waitTime seconds."
-        }
-        
-        is KurozoraError.ValidationError -> {
-            error.message // These are usually user-friendly already
-        }
-        
-        is KurozoraError.ApiError -> {
-            error.message // API errors are usually descriptive
-        }
-        
-        is KurozoraError.StorageError -> {
-            "Unable to save data locally. Please check your storage."
-        }
-        
-        is KurozoraError.UnknownError -> {
-            "Something went wrong. Please try again."
+            is KurozoraError.RateLimitError -> {
+                val waitMs = (error.retryAfter ?: 5) * 1000L
+                delay(waitMs.coerceAtMost(maxDelayMs))
+            }
+            else -> return result
         }
     }
-}
-
-// Usage
-when (result) {
-    is Result.Error -> {
-        val friendlyMessage = getUserFriendlyMessage(result.error)
-        showSnackbar(friendlyMessage)
-    }
-    is Result.Success -> { /* handle success */ }
+    return block()
 }
 ```
 
-## Logging Errors
-
-Log errors for debugging and analytics:
+### App-Layer Cache Fallback
 
 ```kotlin
-fun logError(error: KurozoraError, context: String) {
-    val errorType = error::class.simpleName
-    val message = error.message
-    
-    // Log to console in debug
-    if (BuildConfig.DEBUG) {
-        println("[$context] $errorType: $message")
-        
-        if (error is KurozoraError.UnknownError) {
-            error.cause?.printStackTrace()
+suspend fun loadShowsWithFallback(localCache: ShowCacheDao): List<Show> {
+    val idResult = kurozoraKit.show().getShows(limit = 20)
+    val ids = when (idResult) {
+        is Result.Success -> idResult.data.data.map { it.id }
+        is Result.Error -> return when (idResult.error) {
+            is KurozoraError.OfflineError,
+            is KurozoraError.NetworkError -> localCache.getCachedShows()
+            else -> emptyList()
         }
     }
-    
-    // Log to analytics
-    analytics.logEvent("error_occurred") {
-        param("error_type", errorType ?: "Unknown")
-        param("error_message", message ?: "No message")
-        param("context", context)
-        
-        if (error is KurozoraError.NetworkError) {
-            param("http_code", error.code.toString())
-        }
-    }
-    
-    // Send to crash reporting (only for unexpected errors)
-    if (error is KurozoraError.UnknownError) {
-        crashlytics.recordException(error)
-    }
-}
 
-// Usage
-when (result) {
-    is Result.Error -> {
-        logError(result.error, "LoadShows")
-        handleError(result.error)
+    return when (val detailResult = kurozoraKit.show().getShows(ids = ids)) {
+        is Result.Success -> {
+            localCache.saveShows(detailResult.data.data)
+            detailResult.data.data
+        }
+        is Result.Error -> localCache.getCachedShows()
     }
-    is Result.Success -> { /* handle success */ }
 }
 ```
 
-## UI Integration
-
-### Compose Error Display
+## Compose UI Integration
 
 ```kotlin
 @Composable
@@ -553,6 +306,7 @@ fun ErrorView(
     ) {
         Icon(
             imageVector = when (error) {
+                is KurozoraError.OfflineError,
                 is KurozoraError.NetworkError -> Icons.Default.CloudOff
                 is KurozoraError.AuthenticationError -> Icons.Default.Lock
                 is KurozoraError.NotFoundError -> Icons.Default.SearchOff
@@ -562,17 +316,13 @@ fun ErrorView(
             modifier = Modifier.size(64.dp),
             tint = MaterialTheme.colorScheme.error
         )
-        
         Spacer(modifier = Modifier.height(16.dp))
-        
         Text(
             text = getUserFriendlyMessage(error),
             style = MaterialTheme.typography.bodyLarge,
             textAlign = TextAlign.Center
         )
-        
         Spacer(modifier = Modifier.height(16.dp))
-        
         Button(onClick = onRetry) {
             Text("Retry")
         }
@@ -580,142 +330,39 @@ fun ErrorView(
 }
 ```
 
-### Snackbar Error Notification
-
-```kotlin
-@Composable
-fun ShowsScreen(viewModel: ShowsViewModel = viewModel()) {
-    val snackbarHostState = remember { SnackbarHostState() }
-    val scope = rememberCoroutineScope()
-    
-    LaunchedEffect(Unit) {
-        viewModel.errorFlow.collect { error ->
-            scope.launch {
-                snackbarHostState.showSnackbar(
-                    message = getUserFriendlyMessage(error),
-                    actionLabel = "Retry",
-                    duration = SnackbarDuration.Long
-                )
-            }
-        }
-    }
-    
-    Scaffold(
-        snackbarHost = { SnackbarHost(snackbarHostState) }
-    ) { padding ->
-        // Content
-    }
-}
-```
-
 ## Testing Error Handling
 
-Test that your app handles errors correctly:
+Test every error subtype deterministically using either MockK or `KurozoraKit.mock { overrideStatus(...) }`:
 
 ```kotlin
 @Test
-fun \`test network error handling\`() = runTest {
-    // Given
-    val error = KurozoraError.NetworkError(503, "Service unavailable")
-    coEvery { mockRepository.getShows() } returns Result.Error(error)
-    
-    // When
-    viewModel.loadShows()
-    
-    // Then
-    val uiState = viewModel.uiState.value
-    assertTrue(uiState is UiState.Error)
-    assertEquals("Our servers are having issues", uiState.message)
+fun `handles 503 network error`() = runTest {
+    val kit = KurozoraKit.mock {
+        overrideStatus("anime/1", 503)
+    }
+
+    val result = kit.show().getShow("1")
+
+    assertTrue(result.isError)
+    val error = result.errorOrNull() as KurozoraError.NetworkError
+    assertEquals(503, error.code)
 }
 
 @Test
-fun \`test authentication error clears token\`() = runTest {
-    // Given
-    val error = KurozoraError.AuthenticationError("Token expired")
-    coEvery { mockRepository.getShows() } returns Result.Error(error)
-    
-    // When
-    viewModel.loadShows()
-    
-    // Then
-    verify { mockTokenProvider.clearToken() }
-    verify { mockNavigator.navigateToLogin() }
-}
+fun `fails fast with OfflineError when offline`() = runTest {
+    val kit = KurozoraKit.Builder()
+        .mockMode(true)
+        .isOnline { false }
+        .build()
 
-@Test
-fun \`test rate limit error schedules retry\`() = runTest {
-    // Given
-    val error = KurozoraError.RateLimitError("Too many requests", retryAfter = 30)
-    coEvery { mockRepository.getShows() } returns Result.Error(error)
-    
-    // When
-    viewModel.loadShows()
-    
-    // Then
-    assertEquals(30, viewModel.retryAfterSeconds)
-    assertTrue(viewModel.isSchedulingRetry)
-}
-```
+    val result = kit.show().getShow("1")
 
-## Best Practices
-
-1. **Always Handle Errors**: Never ignore the error case in Result
-2. **Provide Context**: Log errors with context about what operation failed
-3. **User-Friendly Messages**: Convert technical errors to understandable messages
-4. **Appropriate Retry**: Only retry transient errors like network issues
-5. **Clear State**: Clear authentication on auth errors
-6. **Graceful Degradation**: Provide fallbacks when possible
-7. **Analytics**: Track errors for monitoring and debugging
-8. **Test Error Paths**: Write tests for error scenarios
-
-## Anti-Patterns
-
-### Don't Swallow Errors
-
-```kotlin
-// Bad
-when (result) {
-    is Result.Success -> updateUI(result.data)
-    is Result.Error -> { /* ignored */ }
-}
-
-// Good
-when (result) {
-    is Result.Success -> updateUI(result.data)
-    is Result.Error -> handleError(result.error)
-}
-```
-
-### Don't Show Stack Traces to Users
-
-```kotlin
-// Bad
-showMessage(error.toString()) // Shows technical error
-
-// Good
-showMessage(getUserFriendlyMessage(error))
-```
-
-### Don't Retry Indefinitely
-
-```kotlin
-// Bad
-while (true) {
-    val result = loadData()
-    if (result.isSuccess) break
-    delay(1000)
-}
-
-// Good
-repeat(3) { attempt ->
-    val result = loadData()
-    if (result.isSuccess) return result
-    if (attempt < 2) delay(1000)
+    assertTrue(result.errorOrNull() is KurozoraError.OfflineError)
 }
 ```
 
 ## Next Steps
 
-- [Result Handling](result-handling) - Learn about Result type
-<!-- - [Best Practices](best-practices/error-handling) - Error handling patterns
-- [API Client](api-client/http-client) - Understand retry logic -->
+- [Result Handling](/sdk-kotlin/result-handling) — Functional operators and state mapping with `Result<T>`
+- [Best Practices](/sdk-kotlin/best-practices) — Production error, retry, and architecture patterns
+- [Making API Calls](/sdk-kotlin/api-calls) — Repository reference across all Kurozora endpoints

@@ -1,48 +1,43 @@
+---
+description: Work with KurozoraKit's type-safe Result<T> wrapper — exhaustive pattern matching, map, onSuccess, onError, getOrNull, UI state mapping, and testing.
+---
+
 # Result Handling
 
-KurozoraKit uses a `Result<T>` type for type-safe error handling. This approach provides explicit error handling without exceptions, making your code more predictable and safer.
+KurozoraKit wraps every repository response in a `Result<T>` sealed class so callers handle both success and failure explicitly without unexpected runtime exceptions.
 
-## Overview
+## `Result<T>` Structure
 
-The `Result<T>` type is a sealed class with two possible states:
-
-- `Result.Success<T>` - Contains successful data
-- `Result.Error` - Contains error information
-
-Every repository method returns a `Result<T>`, ensuring you always handle both success and failure cases.
-
-## Result Type Structure
+Defined in `:shared` at `kurozorakit.shared.Result`:
 
 ```kotlin
 sealed class Result<out T> {
     data class Success<T>(val data: T) : Result<T>()
     data class Error(val error: KurozoraError) : Result<Nothing>()
-    
+
     val isSuccess: Boolean
     val isError: Boolean
-    
+
     fun getOrNull(): T?
     fun errorOrNull(): KurozoraError?
+    fun <R> map(transform: (T) -> R): Result<R>
+    inline fun onSuccess(block: (T) -> Unit): Result<T>
+    inline fun onError(block: (KurozoraError) -> Unit): Result<T>
 }
 ```
 
 ## Basic Usage
 
-### Pattern Matching with when
-
-The most common way to handle results:
+### Pattern Matching with `when`
 
 ```kotlin
-suspend fun loadShows() {
-    val result = kurozoraKit.show().getShows(limit = 20)
-    
-    when (result) {
+import kurozorakit.shared.Result
+
+suspend fun loadShow(showId: String) {
+    when (val result = kurozoraKit.show().getShow(showId)) {
         is Result.Success -> {
-            val shows = result.data.data
-            println("Loaded ${shows.size} shows")
-            shows.forEach { show ->
-                println(show.attributes.title)
-            }
+            val show = result.data.data.first()
+            println("Loaded: ${show.attributes.title}")
         }
         is Result.Error -> {
             println("Error: ${result.error.message}")
@@ -52,183 +47,118 @@ suspend fun loadShows() {
 }
 ```
 
-### Checking Result State
+### Checking State
 
 ```kotlin
 val result = kurozoraKit.show().getShow("1")
 
 if (result.isSuccess) {
-    val show = result.getOrNull()!!
-    displayShow(show)
+    val show = result.getOrNull()?.data?.firstOrNull()
+    if (show != null) displayShow(show)
 }
 
 if (result.isError) {
-    val error = result.errorOrNull()!!
-    showErrorMessage(error.message)
+    val error = result.errorOrNull()
+    if (error != null) showErrorMessage(error.message)
 }
 ```
 
 ## Functional Operators
 
-Result provides functional operators for elegant error handling:
+### `map()`
 
-### map()
-
-Transform successful data without handling errors:
+Transform successful data while propagating any `Result.Error` unchanged:
 
 ```kotlin
-val result = kurozoraKit.show().getShows(limit = 20)
+val idResult = kurozoraKit.show().getShows(limit = 20)
 
-val titles: Result<List<String>> = result.map { response ->
-    response.data.map { it.attributes.title }
+val showIds: Result<List<String>> = idResult.map { response ->
+    response.data.map { it.id }
 }
 
-when (titles) {
-    is Result.Success -> println(titles.data)
-    is Result.Error -> println("Error: ${titles.error}")
+when (showIds) {
+    is Result.Success -> println("IDs: ${showIds.data}")
+    is Result.Error -> println("Error: ${showIds.error.message}")
 }
 ```
 
-### flatMap() (not included yet)
+### `onSuccess()` and `onError()`
 
-Chain operations that return Results:
-
-```kotlin
-suspend fun loadShowAndReviews(showId: String): Result<Pair<Show, List<Review>>> {
-    return kurozoraKit.show().getShow(showId).flatMap { showResponse ->
-        kurozoraKit.show().getShowReviews(showId).map { reviewsResponse ->
-            showResponse.data.first() to reviewsResponse.data
-        }
-    }
-}
-```
-
-### onSuccess()
-
-Execute code only on success (doesn't change Result):
+Attach side effects (logging, analytics, UI events) without altering the `Result`:
 
 ```kotlin
-kurozoraKit.show().getShows(limit = 20)
+kurozoraKit.show().getShow("1")
     .onSuccess { response ->
-        println("Loaded ${response.data.size} shows")
-        analytics.logEvent("shows_loaded", response.data.size)
+        val title = response.data.first().attributes.title
+        analytics.logEvent("show_loaded", title)
     }
     .onError { error ->
-        println("Failed: ${error.message}")
         analytics.logError(error)
+        showToast("Failed to load show: ${error.message}")
     }
 ```
 
-### onError()
+### `getOrNull()` and Default Fallbacks
 
-Execute code only on error (doesn't change Result):
-
-```kotlin
-val result = kurozoraKit.show().getShow("invalid-id")
-    .onError { error ->
-        logError(error)
-        showToast("Failed to load show")
-    }
-```
-
-### getOrNull()
-
-Get data or null if error:
+Use `getOrNull()` with Kotlin's Elvis operator (`?:`) for clean fallbacks:
 
 ```kotlin
-val show = kurozoraKit.show().getShow("1").getOrNull()
-
-if (show != null) {
-    displayShow(show.data.first())
-} else {
-    showPlaceholder()
-}
+val ids: List<String> = kurozoraKit.show()
+    .getShows(limit = 20)
+    .getOrNull()
+    ?.data
+    ?.map { it.id }
+    ?: emptyList()
 ```
 
-### getOrDefault()
+### Inspecting Typed Error Details
 
-Get data or provide default:
-
-```kotlin
-val shows = kurozoraKit.show().getShows(limit = 20)
-    .getOrNull()?.data ?: emptyList()
-
-displayShows(shows) // Always have a list to display
-```
-
-### getOrThrow()
-
-Get data or throw exception:
-
-```kotlin
-try {
-    val show = kurozoraKit.show().getShow("1").getOrThrow()
-    displayShow(show.data.first())
-} catch (e: KurozoraError) {
-    handleError(e)
-}
-```
-
-## Error Information
-
-The `Result.Error` contains a `KurozoraError` with detailed information:
+`Result.Error.error` is a `KurozoraError` sealed class — match on specific subtypes to access subtype-specific properties like `NetworkError.code`, `ApiError.code`, `RateLimitError.retryAfter`, or `UnknownError.cause`:
 
 ```kotlin
 when (val result = kurozoraKit.show().getShow("1")) {
-    is Result.Error -> {
-        val error = result.error
-        
-        println("Message: ${error.message}")
-        println("HTTP Status: ${error.statusCode}")
-        println("Error Code: ${error.errorCode}")
-        
-        // Original exception if available
-        error.cause?.printStackTrace()
+    is Result.Success -> displayShow(result.data.data.first())
+    is Result.Error -> when (val error = result.error) {
+        is KurozoraError.NetworkError -> println("HTTP ${error.code}: ${error.message}")
+        is KurozoraError.ApiError -> println("API [${error.code}]: ${error.message}")
+        is KurozoraError.RateLimitError -> println("Retry in ${error.retryAfter}s")
+        is KurozoraError.OfflineError -> println("Offline: ${error.message}")
+        else -> println(error.message)
     }
-    is Result.Success -> { /* handle success */ }
 }
 ```
 
 ## UI State Management
 
-### With Jetpack Compose
+### Jetpack Compose + `StateFlow` (with Identity-to-Detail Hydration)
 
 ```kotlin
-@Composable
-fun ShowsScreen(viewModel: ShowsViewModel = viewModel()) {
-    val uiState by viewModel.uiState.collectAsState()
-    
-    when (uiState) {
-        is UiState.Loading -> LoadingIndicator()
-        is UiState.Success -> ShowsList(uiState.data)
-        is UiState.Error -> ErrorMessage(uiState.error)
-    }
-}
-
-class ShowsViewModel : ViewModel() {
+class ShowsViewModel(private val kit: KurozoraKit) : ViewModel() {
     private val _uiState = MutableStateFlow<UiState>(UiState.Loading)
     val uiState: StateFlow<UiState> = _uiState.asStateFlow()
-    
+
     sealed class UiState {
-        object Loading : UiState()
+        data object Loading : UiState()
         data class Success(val data: List<Show>) : UiState()
         data class Error(val error: KurozoraError) : UiState()
     }
-    
+
     init {
         loadShows()
     }
-    
+
     fun loadShows() {
         viewModelScope.launch {
             _uiState.value = UiState.Loading
-            
-            when (val result = kurozoraKit.show().getShows(limit = 20)) {
+
+            when (val idResult = kit.show().getShows(limit = 20)) {
+                is Result.Error -> _uiState.value = UiState.Error(idResult.error)
                 is Result.Success -> {
-                    _uiState.value = UiState.Success(result.data.data)
-                }
-                is Result.Error -> {
-                    _uiState.value = UiState.Error(result.error)
+                    val ids = idResult.data.data.map { it.id }
+                    _uiState.value = when (val detailResult = kit.show().getShows(ids = ids)) {
+                        is Result.Success -> UiState.Success(detailResult.data.data)
+                        is Result.Error -> UiState.Error(detailResult.error)
+                    }
                 }
             }
         }
@@ -236,226 +166,86 @@ class ShowsViewModel : ViewModel() {
 }
 ```
 
-### With LiveData
+## Chaining Multiple Calls
 
-```kotlin
-class ShowsViewModel : ViewModel() {
-    private val _shows = MutableLiveData<List<Show>>()
-    val shows: LiveData<List<Show>> = _shows
-    
-    private val _error = MutableLiveData<String?>()
-    val error: LiveData<String?> = _error
-    
-    private val _loading = MutableLiveData<Boolean>()
-    val loading: LiveData<Boolean> = _loading
-    
-    fun loadShows() {
-        viewModelScope.launch {
-            _loading.value = true
-            
-            val result = kurozoraKit.show().getShows(limit = 20)
-            
-            _loading.value = false
-            
-            when (result) {
-                is Result.Success -> {
-                    _shows.value = result.data.data
-                    _error.value = null
-                }
-                is Result.Error -> {
-                    _error.value = result.error.message
-                }
-            }
-        }
-    }
-}
-```
-
-## Chaining Operations
-
-Chain multiple API calls with proper error handling:
+Use early returns with `when` to keep multi-step suspend flows readable and type-safe:
 
 ```kotlin
 suspend fun loadShowDetails(showId: String): Result<ShowDetails> {
-    // Get show
-    val showResult = kurozoraKit.show().getShow(showId)
-    if (showResult.isError) return Result.Error(showResult.errorOrNull()!!)
-    
-    // Get reviews
-    val reviewsResult = kurozoraKit.show().getShowReviews(showId)
-    if (reviewsResult.isError) return Result.Error(reviewsResult.errorOrNull()!!)
-    
-    // Get characters
-    val charactersResult = kurozoraKit.show().getShowCharacters(showId)
-    if (charactersResult.isError) return Result.Error(charactersResult.errorOrNull()!!)
-    
+    val show = when (val res = kurozoraKit.show().getShow(showId)) {
+        is Result.Success -> res.data.data.first()
+        is Result.Error -> return res
+    }
+
+    val reviews = when (val res = kurozoraKit.show().getShowReviews(showId)) {
+        is Result.Success -> res.data.data
+        is Result.Error -> return res
+    }
+
+    val characters = when (val res = kurozoraKit.show().getShowCharacters(showId)) {
+        is Result.Success -> res.data.data
+        is Result.Error -> return res
+    }
+
     return Result.Success(
         ShowDetails(
-            show = showResult.getOrNull()!!.data.first(),
-            reviews = reviewsResult.getOrNull()!!.data,
-            characters = charactersResult.getOrNull()!!.data
+            show = show,
+            reviews = reviews,
+            characters = characters
         )
     )
 }
 ```
 
-Or using flatMap:
+## Testing with `Result`
 
 ```kotlin
-suspend fun loadShowDetails(showId: String): Result<ShowDetails> {
-    return kurozoraKit.show().getShow(showId).flatMap { showResponse ->
-        kurozoraKit.show().getShowReviews(showId).flatMap { reviewsResponse ->
-            kurozoraKit.show().getShowCharacters(showId).map { charactersResponse ->
-                ShowDetails(
-                    show = showResponse.data.first(),
-                    reviews = reviewsResponse.data,
-                    characters = charactersResponse.data
-                )
-            }
-        }
+import io.mockk.coEvery
+import io.mockk.mockk
+import kotlinx.coroutines.test.runTest
+import kurozorakit.data.models.show.ShowIdentityResponse
+import kurozorakit.data.repositories.show.ShowRepository
+import kurozorakit.shared.KurozoraError
+import kurozorakit.shared.Result
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+
+class ShowViewModelTest {
+    private val mockRepository = mockk<ShowRepository>()
+
+    @Test
+    fun `handles successful show identity fetch`() = runTest {
+        val mockResponse = ShowIdentityResponse(data = listOf(mockIdentity1, mockIdentity2))
+        coEvery { mockRepository.getShows(limit = 20) } returns Result.Success(mockResponse)
+
+        val result = mockRepository.getShows(limit = 20)
+
+        assertTrue(result.isSuccess)
+        assertEquals(2, result.getOrNull()?.data?.size)
+    }
+
+    @Test
+    fun `handles network error`() = runTest {
+        val error = KurozoraError.NetworkError(code = 500, message = "Network failed")
+        coEvery { mockRepository.getShows(limit = 20) } returns Result.Error(error)
+
+        val result = mockRepository.getShows(limit = 20)
+
+        assertTrue(result.isError)
+        assertEquals("Network failed", result.errorOrNull()?.message)
     }
 }
 ```
 
-## Error Recovery
+## Best Practices & Anti-Patterns
 
-Implement fallback strategies:
-
-```kotlin
-suspend fun loadShowsWithFallback(): List<Show> {
-    // Try loading from API
-    val result = kurozoraKit.show().getShows(limit = 20)
-    
-    return when (result) {
-        is Result.Success -> result.data.data
-        is Result.Error -> {
-            // Try loading from cache
-            loadShowsFromCache() ?: emptyList()
-        }
-    }
-}
-```
-
-## Retry Logic
-
-Implement custom retry logic:
-
-```kotlin
-suspend fun loadShowsWithRetry(maxRetries: Int = 3): Result<ShowIdentityResponse> {
-    repeat(maxRetries) { attempt ->
-        val result = kurozoraKit.show().getShows(limit = 20)
-        
-        if (result.isSuccess) {
-            return result
-        }
-        
-        // Wait before retry (exponential backoff)
-        if (attempt < maxRetries - 1) {
-            delay(1000L * (attempt + 1))
-        }
-    }
-    
-    // Final attempt
-    return kurozoraKit.show().getShows(limit = 20)
-}
-```
-
-## Testing with Result
-
-Results make testing straightforward:
-
-```kotlin
-@Test
-fun \`test successful show fetch\`() = runTest {
-    // Mock successful result
-    val mockShows = listOf(mockShow1, mockShow2)
-    coEvery { mockRepository.getShows() } returns Result.Success(mockResponse(mockShows))
-    
-    // Execute
-    val result = viewModel.loadShows()
-    
-    // Verify
-    assertTrue(result.isSuccess)
-    assertEquals(2, result.getOrNull()?.data?.size)
-}
-
-@Test
-fun \`test error handling\`() = runTest {
-    // Mock error result
-    val error = KurozoraError.NetworkError("Network failed")
-    coEvery { mockRepository.getShows() } returns Result.Error(error)
-    
-    // Execute
-    val result = viewModel.loadShows()
-    
-    // Verify
-    assertTrue(result.isError)
-    assertEquals("Network failed", result.errorOrNull()?.message)
-}
-```
-
-## Best Practices
-
-1. **Always Handle Both Cases**: Never ignore the error case
-2. **Use Pattern Matching**: Prefer `when` for exhaustive handling
-3. **Transform with map**: Use functional operators for cleaner code
-4. **Separate Concerns**: Map Result to UI state in ViewModel
-5. **Provide Fallbacks**: Consider cache or default data on errors
-6. **Log Errors**: Always log errors for debugging
-7. **User Feedback**: Show meaningful error messages to users
-8. **Test Both Paths**: Test both success and error scenarios
-
-## Anti-Patterns
-
-### Don't Force Unwrap
-
-```kotlin
-// Bad: Can crash
-val show = result.getOrNull()!!.data.first()
-
-// Good: Handle null case
-val show = result.getOrNull()?.data?.firstOrNull()
-if (show != null) {
-    displayShow(show)
-}
-```
-
-### Don't Ignore Errors
-
-```kotlin
-// Bad: Silent failure
-when (result) {
-    is Result.Success -> displayShows(result.data.data)
-    is Result.Error -> { /* ignored */ }
-}
-
-// Good: Handle errors
-when (result) {
-    is Result.Success -> displayShows(result.data.data)
-    is Result.Error -> showError(result.error.message)
-}
-```
-
-### Don't Use Exceptions for Flow Control
-
-```kotlin
-// Bad: Using exceptions
-try {
-    val data = result.getOrThrow()
-    process(data)
-} catch (e: Exception) {
-    handleError(e)
-}
-
-// Good: Use pattern matching
-when (result) {
-    is Result.Success -> process(result.data)
-    is Result.Error -> handleError(result.error)
-}
-```
+- **Avoid force-unwrapping (`!!`)** — Use `when (result)` or safe calls (`result.getOrNull()?.data?.firstOrNull()`).
+- **Never swallow `Result.Error`** — Log the error and surface actionable feedback or a fallback UI state.
+- **Keep `Result` in the domain/data layer** — Map `Result<T>` to a screen-specific `UiState` in your `ViewModel`.
 
 ## Next Steps
 
-- [Error Handling](error-handling) - Learn about error types
-<!-- - [Best Practices](best-practices/error-handling) - Error handling patterns
-- [Testing](best-practices/testing) - Test Result-based code -->
+- [Error Handling](/sdk-kotlin/error-handling) — Deep dive into all 9 `KurozoraError` subtypes
+- [Best Practices](/sdk-kotlin/best-practices) — Architecture, security, and performance guidance
+- [Mock Mode](/sdk-kotlin/mock-mode) — Test success and error paths offline with `KurozoraKit.mock()`
