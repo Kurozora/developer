@@ -41,7 +41,7 @@
 <a class="library-name--link" href="../../index.html">
                             KurozoraKit SDK
                     </a>            </div>
-            <div class="library-version">1.2.4
+            <div class="library-version">2.0.0
             </div>
         </div>
         <div class="filter-section" id="filter-section">
@@ -78,7 +78,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="-composite-logger/index.html">CompositeLogger</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">loggers<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="-logger/index.html">Logger</a><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">minLogLevel<span class="token operator">: </span><a href="-log-level/index.html">LogLevel</a><span class="token operator"> = </span>LogLevel.INFO</span></span><span class="token punctuation">)</span> : <a href="-logger/index.html">Logger</a></div><div class="brief "><p class="paragraph">A logger implementation that broadcasts messages to a collection of other loggers.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="-composite-logger/index.html">CompositeLogger</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">loggers<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="-logger/index.html">Logger</a><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">minLogLevel<span class="token operator">: </span><a href="-log-level/index.html">LogLevel</a><span class="token operator"> = </span>LogLevel.INFO</span></span><span class="token punctuation">)</span> : <a href="-logger/index.html">Logger</a></div></div></div>
                 </div>
               </div>
             </div>
@@ -93,22 +93,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="-console-logger/index.html">ConsoleLogger</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">minLogLevel<span class="token operator">: </span><a href="-log-level/index.html">LogLevel</a><span class="token operator"> = </span>LogLevel.INFO</span></span><span class="token punctuation">)</span> : <a href="-logger/index.html">Logger</a></div><div class="brief "><p class="paragraph">A basic logger that prints formatted strings to the standard system output.</p></div></div></div>
-                </div>
-              </div>
-            </div>
-          </div>
-<a data-name="1767905359%2FClasslikes%2F770400131" anchor-label="FileLogger" id="1767905359%2FClasslikes%2F770400131" data-filterable-set=":shared:dokkaHtmlPartial/main"></a>
-          <div class="table-row" data-filterable-current=":shared:dokkaHtmlPartial/main" data-filterable-set=":shared:dokkaHtmlPartial/main">
-            <div class="main-subrow keyValue ">
-              <div class=""><span class="inline-flex">
-                  <div><a href="-file-logger/index.html"><span>File</span><wbr><span><span>Logger</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1767905359%2FClasslikes%2F770400131"></span>
-                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                  </span></span></div>
-              <div>
-                <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">class </span><a href="-file-logger/index.html">FileLogger</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">filePath<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">minLogLevel<span class="token operator">: </span><a href="-log-level/index.html">LogLevel</a><span class="token operator"> = </span>LogLevel.INFO</span></span><span class="token punctuation">)</span> : <a href="-logger/index.html">Logger</a></div><div class="brief "><p class="paragraph">Base class for loggers intended to write data to a physical file. Subclasses must implement the actual file I/O logic.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="-console-logger/index.html">ConsoleLogger</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">minLogLevel<span class="token operator">: </span><a href="-log-level/index.html">LogLevel</a><span class="token operator"> = </span>LogLevel.INFO<span class="token punctuation">, </span></span><span class="parameter ">output<span class="token operator">: </span><a href="https://docs.oracle.com/javase/8/docs/api/java/io/PrintStream.html">PrintStream</a><span class="token operator"> = </span>System.out<span class="token punctuation">, </span></span><span class="parameter ">useAnsi<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span>detectAnsiSupport()</span></span><span class="token punctuation">)</span> : <a href="-logger/index.html">Logger</a></div></div></div>
                 </div>
               </div>
             </div>
@@ -123,7 +108,22 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">object </span><a href="-kurozora-logger/index.html">KurozoraLogger</a></div><div class="brief "><p class="paragraph">The primary logging entry point for the KurozoraKit library.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">object </span><a href="-kurozora-logger/index.html">KurozoraLogger</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="752419669%2FClasslikes%2F770400131" anchor-label="LogFormatter" id="752419669%2FClasslikes%2F770400131" data-filterable-set=":shared:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":shared:dokkaHtmlPartial/main" data-filterable-set=":shared:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-log-formatter/index.html"><span>Log</span><wbr><span><span>Formatter</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="752419669%2FClasslikes%2F770400131"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">object </span><a href="-log-formatter/index.html">LogFormatter</a></div></div></div>
                 </div>
               </div>
             </div>
@@ -138,7 +138,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-logger/index.html">Logger</a></div><div class="brief "><p class="paragraph">Core interface for implementing log output destinations.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-logger/index.html">Logger</a></div></div></div>
                 </div>
               </div>
             </div>
@@ -153,7 +153,67 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">enum </span><a href="-log-level/index.html">LogLevel</a> : <a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="-log-level/index.html">LogLevel</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">Defines the severity levels for log entries.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">enum </span><a href="-log-level/index.html">LogLevel</a> : <a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="-log-level/index.html">LogLevel</a><span class="token operator">&gt; </span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="617552571%2FClasslikes%2F770400131" anchor-label="LogPacket" id="617552571%2FClasslikes%2F770400131" data-filterable-set=":shared:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":shared:dokkaHtmlPartial/main" data-filterable-set=":shared:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-log-packet/index.html"><span>Log</span><wbr><span><span>Packet</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="617552571%2FClasslikes%2F770400131"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">data </span><span class="token keyword">class </span><a href="-log-packet/index.html">LogPacket</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>timestamp<span class="token operator">: </span><span data-unresolved-link="kotlinx.datetime/Instant///PointingToDeclaration/">Instant</span><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>level<span class="token operator">: </span><a href="-log-level/index.html">LogLevel</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>tag<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>message<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>throwable<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-throwable/index.html">Throwable</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>threadName<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator"> = </span>Thread.currentThread().name<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>sourceClass<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>sourceFile<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>sourceLine<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="621731111%2FClasslikes%2F770400131" anchor-label="MemoryBufferSink" id="621731111%2FClasslikes%2F770400131" data-filterable-set=":shared:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":shared:dokkaHtmlPartial/main" data-filterable-set=":shared:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-memory-buffer-sink/index.html"><span>Memory</span><wbr><span>Buffer</span><wbr><span><span>Sink</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="621731111%2FClasslikes%2F770400131"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="-memory-buffer-sink/index.html">MemoryBufferSink</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">capacity<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">500</span><span class="token punctuation">, </span></span><span class="parameter ">minLogLevel<span class="token operator">: </span><a href="-log-level/index.html">LogLevel</a><span class="token operator"> = </span>LogLevel.VERBOSE</span></span><span class="token punctuation">)</span> : <a href="-logger/index.html">Logger</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1460295721%2FClasslikes%2F770400131" anchor-label="RotatingFileLogger" id="-1460295721%2FClasslikes%2F770400131" data-filterable-set=":shared:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":shared:dokkaHtmlPartial/main" data-filterable-set=":shared:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-rotating-file-logger/index.html"><span>Rotating</span><wbr><span>File</span><wbr><span><span>Logger</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1460295721%2FClasslikes%2F770400131"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="-rotating-file-logger/index.html">RotatingFileLogger</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">filePath<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">maxFileSizeBytes<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token operator"> = </span>5 * 1024 * 1024<span class="token punctuation">, </span></span><span class="parameter ">maxBackupFiles<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">3</span><span class="token punctuation">, </span></span><span class="parameter ">rotationStrategy<span class="token operator">: </span><a href="-rotation-strategy/index.html">RotationStrategy</a><span class="token operator"> = </span>RotationStrategy.SIZE<span class="token punctuation">, </span></span><span class="parameter ">flushIntervalMs<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token operator"> = </span><span class="token constant">5000</span><span class="token punctuation">, </span></span><span class="parameter ">bufferCapacity<span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">100</span><span class="token punctuation">, </span></span><span class="parameter ">coroutineScope<span class="token operator">: </span><span data-unresolved-link="kotlinx.coroutines/CoroutineScope///PointingToDeclaration/">CoroutineScope</span><span class="token punctuation">, </span></span><span class="parameter ">minLogLevel<span class="token operator">: </span><a href="-log-level/index.html">LogLevel</a><span class="token operator"> = </span>LogLevel.INFO</span></span><span class="token punctuation">)</span> : <a href="-logger/index.html">Logger</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-64780918%2FClasslikes%2F770400131" anchor-label="RotationStrategy" id="-64780918%2FClasslikes%2F770400131" data-filterable-set=":shared:dokkaHtmlPartial/main"></a>
+          <div class="table-row" data-filterable-current=":shared:dokkaHtmlPartial/main" data-filterable-set=":shared:dokkaHtmlPartial/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-rotation-strategy/index.html"><span>Rotation</span><wbr><span><span>Strategy</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-64780918%2FClasslikes%2F770400131"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":shared:dokkaHtmlPartial/main"><div class="symbol monospace"><span class="token keyword">enum </span><a href="-rotation-strategy/index.html">RotationStrategy</a> : <a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="-rotation-strategy/index.html">RotationStrategy</a><span class="token operator">&gt; </span></div></div></div>
                 </div>
               </div>
             </div>
